@@ -1,0 +1,20 @@
+﻿# Python / tooling
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Deployment secrets & local tunnel state (never commit)
+deploy/serveo_key
+deploy/serveo_key.pub
+deploy/known_hosts
+deploy/*.log
+deploy/*.pid
+deploy/worker/node_modules/
+deploy/worker/.wrangler/
+.env*
+
+# Local reference clones / scratch
+official_repo/

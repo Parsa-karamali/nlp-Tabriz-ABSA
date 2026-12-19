@@ -1,0 +1,746 @@
+Beyond Benchmarks: Interpretable Aspect-Based
+Sentiment Analysis for Actionable Insights from
+Customer Reviews
+Roberto Mansilla, Weiyao Meng, Gregor Milligan, and Sam Smith
+N/LAB, University of Nottingham
+Nottingham, UK
+{roberto.mansillalobos, weiyao.meng, gregor.milligan, sam.smith}@nottingham.ac.uk
+Abstract—The pursuit of high performance in Aspect-Based
+Sentiment Analysis has led to a reliance on complex, large-scale
+generative models. This trend creates a significant disconnect
+between academic benchmarks and the needs of enterprise ap-
+plications, which require transparent, auditable, and actionable
+insights. This paper introduces Syntactic Pattern Aspect-Based
+Sentiment Analysis (SP-ABSA), a lexicon-driven framework de-
+signed to bridge this interpretability gap. Our primary contribu-
+tion is a novel, unsupervised two-stage methodology. The offline
+stage automatically constructs a domain-specific aspect lexicon
+from a raw corpus using noun chunk extraction and hybrid
+semantic-morphological clustering. This lexicon then guides the
+online stage, which employs explicit syntactic pattern checkers on
+dependency-parsed text to extract sentiment triplets in the format
+[Aspect, Attribute, Sentiment]. When evaluated on the SemEval-
+2014 benchmark, SP-ABSA achieves an F1-score of 0.283, a
+significant improvement over a traditional dependency-rule base-
+line (0.184). More importantly, our qualitative analysis reveals
+a systemic divergence between the framework’s grammatically-
+grounded outputs and the salience-focused nature of benchmark
+annotations. By identifying instances of ‘correct but unannotated’
+insights, we argue that standard metrics are insufficient for
+evaluating discovery-oriented systems and that interpretability
+offers a more direct path to business value.
+Index Terms—Aspect-Based Sentiment Analysis, Interpretabil-
+ity, Explainable AI, Rule-Based Systems, Natural Language
+Processing, Actionable Intelligence
+I. INTRODUCTION
+Aspect-Based Sentiment Analysis (ABSA) provides a gran-
+ular method for understanding user-generated content by fo-
+cusing on specific opinions regarding a product or service’s
+individual features (1). This attention to detail is essential, as
+traditional document-level analysis frequently fails to capture
+the subtle and sometimes conflicting views expressed within
+a single review.
+Advancements in ABSA have been driven primarily by
+deep learning models, such as Transformers (2), which achieve
+state-of-the-art (SOTA) performance on academic benchmarks.
+However, this pursuit of performance has led to a reliance
+on computationally intensive and opaque ‘black-box’ models.
+Corresponding author: Roberto Mansilla (email:
+roberto.mansillalobos@nottingham.ac.uk).
+For enterprise applications, the rationale behind a prediction is
+often more valuable than the prediction itself. Without insight
+into a model’s decision-making process, trust is diminished,
+and its utility for guiding business strategy is compromised.
+This tension is highlighted by Rudin (3), who argues that
+for high-stakes decisions, the use of inherently interpretable
+models is not merely preferable but essential. The focus, there-
+fore, should be on developing models that are transparent by
+design, rather than attempting to apply post-hoc explanations
+to opaque systems, a practice Rudin critiques as potentially
+misleading.
+This paper argues for re-centring the goal of ABSA in
+enterprise contexts, shifting the emphasis from maximis-
+ing predictive accuracy to generating actionable intelligence.
+Whilst SOTA models offer high performance, their ‘black-
+box’ nature is a significant barrier where traceability and the
+‘why’ behind a result are paramount. This gap has given rise
+to the field of Explainable Artificial Intelligence (XAI) for
+sentiment analysis, which has been comprehensively surveyed
+in recent literature (4). Our work contributes to this domain
+by prioritising actionable, transparent insight extraction over
+incremental gains on standardised benchmarks. We provide a
+framework that is intrinsically interpretable, rather than relying
+on post-hoc explanation methods.
+To accomplish this, we introduce SP-ABSA1, a framework
+designed not to outperform SOTA models on benchmark F1-
+scores but to be complementary. It addresses the critical
+need for an interpretable, auditable, and easily customisable
+approach. SP-ABSA is founded on the linguistic principle that
+opinions are expressed through recurring syntactic structures.
+It extracts sentiment triplets in the format [Aspect, Attribute,
+Sentiment], for instance, [battery life, long, positive]. By
+grounding extractions in grammatical rules, the framework
+ensures its outputs are both transparent and reliable.
+This paper details the SP-ABSA methodology, including a
+novel, unsupervised process for aspect lexicon creation that
+enhances its adaptability. We validate our rule-based system
+1The source code for our framework is pub-
+licly available at: https://github.com/rmansillal/
+Syntactic-Patterns-Aspect-Based-Sentiment-Analysis-SP-ABSA-
+2082
+2025 IEEE International Conference on Data Mining Workshops (ICDMW)
+2375-9259/25/$31.00 ©2025 IEEE
+DOI 10.1109/ICDMW69685.2025.00254
+
+with an empirical analysis of syntactic patterns in review cor-
+pora, demonstrate the business value of interpretable models,
+and critically assess the limitations of standard benchmarks
+for evaluating such frameworks.
+II. RELATED WORK
+The field of ABSA is distinguished by two primary ap-
+proaches: linguistic, rule-based systems and data-driven ma-
+chine learning models. SP-ABSA is grounded in the former,
+providing a practical complement to the latter.
+A. Linguistic and Rule-Based Approaches
+The foundation of rule-based ABSA is centred on linguistic
+structures. Early research by Hu and Liu (5) used part-of-
+speech (POS) tagging and frequency analysis to link nouns
+(aspects) with nearby adjectives (opinions). This evolved into
+more sophisticated methods that utilised syntactic dependency
+parsing. A notable example is the Double Propagation (DP)
+algorithm (6), which iteratively identifies new aspects and
+opinion terms from a small set of seed words using handcrafted
+dependency rules. Whilst effective, the DP algorithm’s reliance
+on seed words makes it sensitive to the initial lexicon and
+domain.
+Further efforts have focused on automating the creation of
+these rules. Ruskanda et al. (7) used the Sequential Covering
+algorithm to learn dependency-based rules from data automat-
+ically, thereby reducing manual effort. More recently, Mishra
+and Panda (8) formulated a comprehensive set of 30 rules
+based on a ‘ROOT Node’ technique. SP-ABSA builds on
+this tradition by converting the output into structured triplets.
+Crucially, it also introduces an unsupervised lexicon creation
+process. This makes the analysis more targeted and efficient
+than methods that rely on scanning every token or using
+predefined seed words.
+B. The Machine Learning Paradigm
+Deep learning is the predominant paradigm in contemporary
+ABSA research, progressing from attention-based Long Short-
+Term Memory networks (LSTMs) (9) to large-scale Trans-
+former models (10; 11; 12). Models such as VQA-BERT
+(2) often frame ABSA as a unified, sequence-to-sequence
+task and have achieved SOTA F1-scores on benchmark triplet
+extraction. However, these models operate within a framework
+oriented towards optimising benchmark performance, where
+interpretability is often a secondary concern. The complex,
+high-dimensional relationships they learn are not easily trans-
+lated into human-interpretable rules.
+An emerging trend is to move beyond sentiment identifi-
+cation toward extracting actionable insights via aspect-action
+analysis (13). This subfield concentrates on identifying sug-
+gestions from text, with a key challenge being cross-category
+generalisation—the ability to apply relationships learned in
+one domain to another (14). Whilst powerful, these methods
+can add further layers of abstraction.
+This ‘black-box’ challenge limits the adoption of such
+models in enterprise environments where traceability and ac-
+countability are essential. SP-ABSA is therefore not positioned
+Fig. 1. Normalised frequency of the most common Part-of-Speech trigram
+patterns across three distinct review datasets.
+as a direct competitor on F1-scores, but as a complementary
+solution designed for a different purpose. Its value is measured
+not by benchmark performance alone, but by its transparency
+and the actionable quality of the insights it generates, provid-
+ing an inherently transparent alternative to opaque systems.
+III. EMPIRICAL FOUNDATIONS: PREVALENCE OF
+SYNTACTIC PATTERNS
+Before outlining the SP-ABSA methodology, it is important
+to validate its core linguistic assumption: that opinions in user
+reviews are articulated through consistent and identifiable syn-
+tactic structures. To explore this, we analysed the frequency of
+POS tag patterns across three distinct datasets: SemEval-2014
+Task 4 (laptops) (15), SemEval-2015 Task 12 (restaurants)
+(16), and a large sample from the 2023 Amazon Reviews in
+the ‘Electronics’ category (17). We extracted and quantified
+the frequency of POS trigram patterns to identify the most
+prevalent grammatical constructions.
+The findings, shown in Fig. 1, reveal an evident consistency
+across the datasets. Dominant patterns, such as Noun-Aux-Adj
+(e.g., ‘screen is bright’), consistently rank among the most
+frequent. This empirical evidence provides a firm foundation
+for SP-ABSA, confirming that its focus on these recurring
+patterns is well-suited to capture how users commonly express
+opinions. The syntactic structures targeted by our framework,
+such as the Noun-Verb-Adjective construction (Table I), are
+therefore demonstrably among the most frequent and reliable
+indicators of opinion in this domain.
+IV. PROPOSED METHODOLOGY: SP-ABSA FRAMEWORK
+The SP-ABSA framework is structured as a two-stage
+architecture, as illustrated in Fig. 2. The first stage involves an
+offline, corpus-level analysis aimed at generating a domain-
+specific aspect lexicon. This lexicon subsequently facilitates
+a highly efficient online pipeline for extracting [Aspect, At-
+tribute, Sentiment] triplets from individual sentences. The
+architectural distinction between lexicon generation and triplet
+extraction is integral to the framework’s adaptability and
+overall performance.
+2083
+
+Fig. 2. The SP-ABSA framework, illustrating the two-stage process. The
+offline stage generates an aspect lexicon from the entire corpus, which then
+guides the online extraction of per-sentence triplets.
+A. Stage 1: Offline Aspect Lexicon Generation
+A fundamental component of our framework is the unsuper-
+vised generation of a domain-specific aspect lexicon derived
+from the raw input corpus. This process is conducted only once
+per dataset and serves as the semantic foundation for the online
+extraction pipeline. The procedure comprises four distinct
+steps, accompanied by detailed implementation instructions to
+ensure reproducibility.
+Noun Chunk Extraction: We initiate the process by parsing
+the entire corpus using spaCy to identify all noun chunks.
+From each chunk, we extract a core aspect phrase by concate-
+nating only those constituent tokens tagged as nouns (NOUN)
+or proper nouns (PROPN). This method effectively excludes
+determiners and adjectival modifiers within the chunk, thereby
+isolating the essential noun phrase (e.g., extracting ‘screen’
+from ‘the beautiful screen’).
+Candidate Filtering: The extracted phrases undergo a rig-
+orous filtering process. We eliminate any phrase present in a
+standard stop word list or in a manually curated collection of
+generic domain terms (e.g., ‘product’, ‘item’, ‘thing’). Addi-
+tionally, phrases shorter than three characters are discarded.
+This step refines the candidate pool by removing semantically
+vacuous terms.
+Term Clustering: To organise semantically related aspect
+phrases, we utilise a custom single-pass clustering procedure,
+as detailed in Algorithm 1. The algorithm initiates by process-
+ing candidate phrases sorted in descending order of frequency.
+For each phrase that has not yet been assigned to a cluster, the
+algorithm creates a new cluster. It then examines the remaining
+unclustered phrases, adding a phrase to the current cluster if
+it fulfils either of two criteria: a semantic similarity condition
+(where the cosine similarity of their GloVe vectors exceeds
+0.8) or a morphological condition (where one phrase is a
+substring of the other). This hybrid approach efficiently groups
+terms like ‘battery’ and ‘battery life,’ which are related both
+semantically and structurally.
+Algorithm 1 Unsupervised Aspect Term Clustering
+Require: Candidate phrases P = {p1, ..., pn}, sorted by
+frequency
+Require: Similarity threshold θsim
+1: Clusters ← ∅, Processed ← ∅
+2: for each phrase pi in P do
+3: if pi ∈ Processed then continue
+4: end if
+5: C ← {pi}
+6: for each phrase pj in P where j > i do
+7: if pj ∈ Processed then continue
+8: end if
+▷ Hybrid similarity condition
+9: if AreSimilar(pi, pj, θsim) then
+10: C ← C ∪ {pj}
+11: end if
+12: end for
+13: Clusters ← Clusters ∪ {C}
+14: Processed ← Processed ∪ C
+15: end for
+16: return Clusters
+17: function ARESIMILAR(pi, pj, θsim)
+18: vi ← GetVector(pi); vj ← GetVector(pj)
+19: is similar ← (hasVec(vi) ∧ hasVec(vj)) ∧
+(CosSim(vi, vj) > θsim)
+20: is sub ← (isMultiWord(pi) ∨ isMultiWord(pj)) ∧
+(pi ⊆ pj ∨ pj ⊆ pi)
+21: return is similar or is sub
+22: end function
+Lexicon Finalisation: Finally, for each resulting cluster,
+we designate the most frequently occurring term within that
+cluster as the canonical aspect. All other terms in the cluster
+are then mapped to this canonical form, creating a many-to-
+one dictionary that constitutes the final aspect lexicon (e.g.,
+‘screen’: [‘display’, ‘screen’]). This curated lexicon represents
+the only output of the offline stage.
+2084
+
+B. Stage 2: Online Triplet Extraction Pipeline
+The online pipeline processes each sentence through a
+sequence of five stages to extract opinion triplets. Initially,
+the sentence undergoes standard text preprocessing, which in-
+cludes converting to lowercase, removing URLs, standardising
+pronouns (e.g., changing ‘it’ to ‘the product’), and normalising
+punctuation. Subsequently, the grammatical structure is anal-
+ysed using the en core web lg spaCy model, which generates
+a dependency tree and associated linguistic features. Once
+the sentence is parsed, the pre-computed lexicon is utilised
+for aspect identification. This identification occurs efficiently
+using spaCy’s PhraseMatcher, which directly locates all oc-
+currences of lexicon terms, thereby avoiding the costly linear
+scan of every token. Upon identifying an aspect, a set of
+rule-based Pattern Checkers is applied to the dependency
+tree to extract the corresponding attribute. These checkers
+encapsulate essential syntactic patterns, as detailed in Table
+I. For example, the Noun-Verb-Adjective rule identifies an
+adjectival complement (acomp) and links it to its nominal
+subject (nsubj). In the final stage, we assign a sentiment
+polarity to the extracted (Aspect, Attribute) pair through a
+transparent, rule-based model, ensuring full interpretability
+throughout the process. We employ a two-stage method that
+leverages NLTK’s VADER (18), a lexicon and rule-based
+sentiment analysis tool.
+During the first stage, we analyse the attribute in isolation,
+considering any syntactic negation. If the sentiment associated
+with the attribute is neutral or ambiguous, the second stage
+assesses the complete context of the sentence to reach a more
+informed polarity. This approach to sentiment analysis ensures
+that each component of the final triplet can be traced back to
+specific linguistic rules and verifiable lexicon entries.
+TABLE I
+CORE SYNTACTIC PATTERNS TARGETED BY SP-ABSA
+Syntactic Structure Example (Aspect-Attribute) Key Depa
+Noun-Verb-Adjective ‘The screen is bright.’ nsubj, acomp
+Verb-Adjective-Noun ‘It has a beautiful keyboard.’ attr, amod
+Noun-Verb-Adverb ‘Software works flawlessly.’ nsubj, advmod
+Verbless Fragment ‘Great screen.’ amod (on root)
+Conjoined Attributes ‘Screen is bright and clear.’ conj
+Verb-Object Relation ‘Update drains the battery.’ dobj, advmod
+a Key syntactic dependencies from spaCy. nsubj: nominal subject; acomp: adjectival
+complement; dobj: direct object; amod: adjectival modifier; attr: attribute; conj:
+conjunct.
+V. ILLUSTRATIVE EXAMPLES: THE VALUE OF
+INTERPRETABILITY
+The following synthetic examples highlight SP-ABSA’s
+capabilities and demonstrate why, in some contexts, its inter-
+pretable outputs are more valuable for decision-making than
+the opaque predictions of a ‘black-box’ model.
+Example 1: Multiple Aspects and Negation
+• Input Sentence: ‘The keyboard is not comfortable and
+the trackpad isn’t responsive.’
+• SP-ABSA Output:
+– (keyboard, comfortable, negative)
+Rule: check_nva_acomp + Negation
+– (trackpad, responsive, negative)
+Rule: check_nva_acomp + Negation
+Within a business context, a product manager can clearly
+identify that two specific features are underperforming, and
+they can understand that this conclusion is drawn from a
+recognisable linguistic pattern. While a ‘black-box’ model may
+produce the same outcome, it does so without providing any
+underlying rationale, leaving the user to place blind trust in
+its results. Fig. 3 visualises this parsing process, highlighting
+the essential negation dependency that accurately reverses the
+sentiment associated with the term ‘comfortable.’
+Fig. 3. Dependency Parse for Example 1. The neg dependency correctly
+inverts the sentiment of ‘comfortable,’ while the ‘conj’ dependency ensures the
+second, parallel opinion about the ‘trackpad’ is also identified and extracted.
+Example 2: Conjoined Attributes
+• Input Sentence: ‘This is a fantastic gaming laptop; the
+screen is incredibly bright and clear.’
+• SP-ABSA Output:
+– (gaming laptop, fantastic, positive)
+Rule: check_van_amod
+– (screen, bright, positive)
+Rule: check_nva_acomp
+– (screen, clear, positive)
+Rule: check_conjoined_attribute
+The system’s capability to link both ‘bright’ and ‘clear’ to
+‘screen’ through a specific conjunction rule provides a com-
+prehensive understanding of their relationship. The connection
+to the rule verifies that the system has accurately interpreted
+the grammar. The dependency structure illustrated in Fig. 4
+demonstrates the conjunction relationship between ‘bright’ and
+‘clear.’
+Example 3: Complex Verb-Object Relation
+• Input Sentence: ‘The new update drains the battery life
+too quickly.’
+• SP-ABSA Output:
+– (battery life, quickly, negative)
+Rule: check_verb_dobj_advmod
+Example 3 effectively highlights the distinctive value of
+a traceable, syntax-based framework. The output triplet,
+2085
+
+Fig. 4. Dependency Parse for Example 2. This parse shows how the ‘conj’
+dependency links the two attributes (‘bright’, ‘clear’). This structure allows the
+system’s rules to correctly associate both attributes with the aspect ‘screen,’
+resulting in two distinct triplet extractions.
+(battery life, quickly, negative), when exam-
+ined in isolation, may seem to lack context. However,
+the true insight is unveiled through its justification: Rule:
+check_verb_dobj_advmod.
+This rule confirms that the system did not simply identify
+negative words near ‘battery life.’ Rather, it accurately parsed
+a complex grammatical structure where an action (the verb
+‘drains’) is performed on an object (the aspect ‘battery life’),
+with the manner of that action described by an adverb (the
+attribute ‘quickly’).
+For analysts, this serves as an insightful diagnostic tool,
+demonstrating that the negative sentiment relates to a process
+rather than a static quality of the battery. The immediate
+follow-up question: ‘What is causing this draining action?’,
+can be addressed by inspecting the parse to determine the
+subject of the verb ‘drains’, which is ‘the new update’. SP-
+ABSA conducts the linguistic analysis and provides a clear
+audit trail, enabling users to perform root-cause analysis with
+confidence. In contrast, an opaque model, despite produc-
+ing the same triplet, would compel users to undertake this
+grammatical analysis manually, thereby severely restricting its
+‘actionable’ nature.
+Fig. 5. Dependency Parse for Example 3. The parse shows how the ‘dobj’
+dependency links the action ‘drains’ to the aspect ‘battery life,’ while the
+‘advmod’ dependency captures the manner (‘quickly’).
+VI. EVALUATION AND RESULTS
+While SOTA generative models establish a high-
+performance benchmark (e.g., (2)), our aim is not to
+compete on these metrics. Instead, we demonstrate the
+quantifiable improvements achievable within an interpretable,
+extractive framework. Crucially, this section argues that
+traditional quantitative metrics are insufficient for evaluating
+systems designed to generate actionable intelligence.
+A. Dataset and Evaluation Metrics
+We evaluate SP-ABSA on the SemEval-2014 laptop dataset
+(15) to demonstrate its effectiveness. Our evaluation is
+twofold. First, we conduct a quantitative comparison against
+a traditional dependency-rule baseline, termed Dep-Rule, to
+measure performance in a controlled setting. Second, and
+central to our contribution, we perform a qualitative analysis to
+highlight the system’s interpretability and its ability to discover
+‘correct but unannotated’ insights often missed by benchmark-
+focused evaluations.
+The Dep-Rule baseline uses syntactic dependency parsing
+to extract opinion targets, drawing inspiration from early
+work linking aspects and opinions [e.g., (5; 19)]. Unlike SP-
+ABSA, it does not use a pre-computed aspect lexicon, instead
+identifying potential aspect-attribute pairs through adjectival
+modifiers and complements.
+For the triplet extraction task, we use Precision, Recall, and
+F1-Score (20). We apply a partial matching criterion for aspect
+and attribute terms and require an exact match for sentiment.
+A prediction is considered a True Positive (TP) only if all
+three conditions are met.
+B. Qualitative Error Analysis
+Before evaluating quantitative scores, it is vital to under-
+stand the nature of the model’s outputs and the inherent
+limitations of standard benchmarks. Direct comparisons of F1-
+scores can be misleading when a model and a benchmark are
+optimised for different objectives. We therefore conducted a
+qualitative analysis of the False Positives (FPs) produced by
+SP-ABSA, as these represent the primary divergence from
+the ground truth. This manual analysis of 50 reviews that
+generated FPs revealed a recurring category of extractions
+that, whilst penalised by the benchmark, constitute valid and
+actionable insights.
+For instance, as shown in Table II, identifying that a laptop
+has ‘many’ features in addition to being ‘great’ is a valuable
+distinction for a product manager. Similarly, identifying the
+specific ‘delete key’ as the source of an editing problem
+provides a level of detail frequently absent from higher-level
+annotations. These examples demonstrate that an interpretable
+system’s true value often lies in the precise information that a
+rigid ground truth can overlook.
+C. Performance Analysis
+The quantitative results in Table III validate our lexicon-
+driven design. Our refined SP-ABSA framework achieves a
+2086
+
+TABLE II
+QUALITATIVE EXAMPLES WHERE SP-ABSA IDENTIFIES VALID, ‘CORRECT BUT UNANNOTATED’ TRIPLETS MISSED BY THE SEMEVAL GROUND TRUTH.
+NOVEL DETECTIONS ARE SHOWN IN BOLD.
+Customer Review Ground Truth SP-ABSA Output
+Great laptop that offers many great fea-
+tures!
+[(‘features’, ‘great’,
+‘positive’)]
+[(‘features’, ‘many’, ‘positive’),
+(‘features’, ‘great’, ‘positive’)]
+And if you do a lot of writing, editing
+is a problem since there is no forward
+delete key.
+[(‘editing’, ‘problem’,
+‘negative’)]
+[(‘key’, ‘delete’, ‘negative’),
+(‘editing’, ‘problem’, ‘negative’)]
+...I am operating an incredibly efficient
+and useful machine for a great price.
+[(‘price’, ‘great’,
+‘positive’)]
+[(‘machine’, ‘efficient’, ‘positive’),
+(‘price’, ‘great’, ‘positive’)]
+Awesome laptop and the perfect size to
+carry around in college.
+[(‘size’, ‘perfect’,
+‘positive’)]
+[(‘laptop’, ‘awesome’, ‘positive’),
+(‘size’, ‘perfect’, ‘positive’)]
+It is in the best condition and has a
+really high quality.
+[(‘quality’, ‘high’,
+‘positive’)]
+[(‘condition’, ‘best’, ‘positive’),
+(‘quality’, ‘high’, ‘positive’)]
+Overall, this laptop is definitely a keeper
+with its simple yet stylish design...
+[(‘design’, ‘stylish’,
+‘positive’)]
+[(‘laptop’, ‘keeper’, ‘positive’),
+(‘design’, ‘stylish’, ‘positive’)]
+Besides the great look, it is a great
+machine.
+[(‘look’, ‘great’,
+‘positive’)]
+[(‘machine’, ‘great’, ‘positive’),
+(‘look’, ‘great’, ‘positive’)]
+TABLE III
+QUANTITATIVE PERFORMANCE OF INTERPRETABLE MODELS
+Model TP FP FN Prec. Rec. F1
+Dep-Rule Baseline 212 1076 1244 0.196 0.173 0.184
+SP-ABSA (Ours) 323 505 1133 0.390 0.222 0.283
+For Context: SOTA (VQA-BERT) F1 is 0.579* (2). *Our work does not
+aim to compete on these metrics but rather to critique their limitations.
+micro F1-score of 0.283, a relative improvement of over 42%
+compared to the Dep-Rule baseline’s F1-score of 0.184.
+The raw counts of False Positives (505) and False Negatives
+(1,133) provide essential context. The high FN count reflects
+the non-exhaustive nature of our current rule set, offering a
+clear roadmap for future expansion. More importantly, the
+FP count quantifies the misalignment between our discovery-
+oriented method and the benchmark’s fixed schema. As estab-
+lished in our qualitative analysis, a significant portion of these
+FPs are ‘correct but unannotated’ triplets rather than genuine
+model errors.
+Consequently, the FPs are conflated with an unknown
+number of valid, granular discoveries that are systematically
+penalised by the benchmark’s ground truth. This context is
+crucial when considering the 0.579 F1-score reported by
+SOTA models like VQA-BERT (2). The disparity highlights
+a fundamental limitation of using a single F1-score to assess
+a discovery-oriented system, as the metric cannot differentiate
+between model failure and valuable insight. SP-ABSA should
+therefore be framed not as a competitor to neural architectures
+but as a complementary paradigm for decision-makers who
+require transparency.
+D. Practical implications for SP-ABSA
+The true value of SP-ABSA extends beyond its F1-score, it
+lies in its capacity to convert unstructured text into actionable
+Fig. 6. Priority Matrix for Strategic Insight. This chart aggregates extracted
+triplets, plotting mention volume (y-axis) against average sentiment (x-axis)
+for each aspect.
+intelligence. The structured triplets serve as high-quality input
+for strategic visualisation.
+Fig. 6 exemplifies this. By aggregating thousands of ex-
+tracted triplets, the Priority Matrix provides a clear overview of
+the product landscape, plotting opinion volume against average
+sentiment. This empowers decision-makers to identify strategic
+priorities, such as strengths to ‘Praise & Promote’ (e.g., screen)
+and areas requiring ‘Urgent Action’.
+While the matrix highlights what to focus on, SP-ABSA’s
+interpretability clarifies why. Fig. 7 offers this deeper in-
+sight. By examining a specific aspect, such as ‘screen,’ we
+can visualise the specific, grammatically-grounded attributes
+contributing to its score. Each node represents an attribute
+extracted through a transparent rule, establishing an audit trail
+back to the source text. This perspective reveals, for example,
+2087
+
+Fig. 7. Attribute network graph for the aspect ‘screen’. The central node
+represents the canonical aspect, and each connected node corresponds to a
+specific attribute extracted by an SP-ABSA syntactic rule.
+that the ‘screen’ is praised for its ‘brightness’ and ‘vividness.’
+Such detailed, traceable insights are central to the interpretable
+paradigm, a capability that is fundamentally absent in opaque
+systems.
+VII. DISCUSSION
+A. The Case for Interpretable ABSA in Practice
+Our work aligns with the growing demand for trustworthy
+AI, as argued by Rudin (3), who advocates for prioritising
+inherently interpretable models over opaque systems in high-
+stakes decision-making. Rudin contends that post-hoc explana-
+tions for ‘black-box’ models often serve as misleading approx-
+imations, creating a false sense of understanding. SP-ABSA is
+designed to address this challenge in business intelligence by
+providing transparent outputs through clearly defined syntactic
+rules, making the model self-explanatory.
+Our findings offer compelling empirical support for this
+position. The significant gap between SP-ABSA’s F1-score
+(0.283) and its demonstrated ability to extract ‘correct but
+unannotated’ insights (Table II) highlights a misalignment
+between academic benchmarks and enterprise requirements.
+Such benchmarks reward models that excel at pattern recog-
+nition against a fixed ground truth, a methodology that can
+overlook the verifiable and actionable intelligence a linguisti-
+cally grounded system provides.
+Consequently, this study advocates for a dual-axis approach
+to evaluating such systems. Whilst standard metrics offer vital
+context, they should be supplemented by qualitative analy-
+ses that assess a system’s utility based on the transparency
+and actionability of its outputs. Future research should not
+only advance interpretable models but also develop evaluation
+methodologies that reward the discovery of novel insights,
+rather than penalising deviations from an incomplete ground
+truth.
+B. Methodological Implications
+The divergence between the outputs of SP-ABSA and
+the benchmark’s ground truth arises from a fundamental
+methodological difference: the SP-ABSA framework utilises
+an unsupervised, bottom-up approach for discovery, whereas
+SOTA generative models are predominantly trained using a
+supervised, top-down method for recognition.
+Generative models trained on datasets like SemEval learn to
+map text to a predefined annotation schema, often favouring
+canonical, high-level aspect terms (e.g., ‘price’, ‘quality’).
+However, this supervised methodology can limit the identi-
+fication of more specific or novel aspects that fall outside this
+schema. For instance, a model heavily trained on the abstract
+aspect ‘editing’ might fail to recognise the root cause, the
+‘delete key’, as a distinct aspect.
+In contrast, SP-ABSA produces its understanding of aspects
+from the linguistic evidence within the corpus itself. Its
+unsupervised lexicon creation is not bound by a predefined
+schema, enabling it to discover the specific terms users employ.
+Furthermore, benchmark annotations often capture only the
+single most salient opinion. In the review ’Great laptop that
+offers many great features!’, an annotator might record only
+the primary opinion (‘features,’ ‘great,’ ‘positive’), overlooking
+the grammatically accurate quantifier ‘many.’ As a linguistic
+engine, SP-ABSA extracts both, yielding a more precise
+interpretation. This technical distinction is the primary reason
+why direct F1-score comparisons can be misleading, as they
+often penalise the framework for this distinction.
+C. Limitations and Future Directions
+A key strength of SP-ABSA is its end-to-end interpretabil-
+ity, aided by the transparent VADER sentiment model. How-
+ever, this design choice also defines clear avenues for future
+work. Whilst robust, VADER’s general-purpose lexicon may
+not capture domain-specific sentiment nuances (e.g., ‘heavy’
+is negative for a laptop but positive for a camera tripod). A
+promising direction is to develop a method for augmenting
+VADER with domain-specific sentiment terms, creating a more
+tailored yet still interpretable model.
+A further limitation is our evaluation’s scope. Whilst we
+validated syntactic patterns across multiple corpora, the quan-
+titative evaluation was restricted to the laptop domain. Future
+work should extend this evaluation to additional domains to
+assess the framework’s robustness and generalisability.
+Finally, our quantitative results provide a roadmap for
+improving linguistic coverage. Building on our preliminary
+work, a priority is to conduct a full-scale, systematic error
+analysis. This will allow us to categorise overlooked grammat-
+ical structures, such as comparative or conditional sentences,
+and enhance the model’s recall and precision whilst preserving
+its transparency.
+VIII. CONCLUSION
+This paper presented SP-ABSA, a lexicon-driven framework
+for ABSA that prioritises interpretability and actionable intel-
+ligence over raw benchmark performance. We detailed its two-
+2088
+
+stage architecture and demonstrated its superior performance
+against a baseline interpretable system. More importantly, we
+argued for a reassessment of how such systems should be
+evaluated in enterprise contexts.
+By using qualitative evidence to highlight the shortcomings
+of standard benchmarks, our work challenges the assumption
+that a higher F1-score necessarily equates to greater business
+value. SP-ABSA offers a methodology for converting customer
+feedback into a strategic asset, ensuring that each insight is
+founded on a clear and auditable linguistic rationale. Ulti-
+mately, this work contends that in the pursuit of actionable
+intelligence, the most valuable insights are not merely pre-
+dicted, but thoroughly understood.
+REFERENCES
+[1] E. Cambria, S. Poria, A. Gelbukh, and M. Thelwall,
+“Sentiment analysis is a big suitcase,” IEEE intelligent
+systems, vol. 32, no. 6, pp. 74–80, 2018.
+[2] H. Yan, J. Dai, X. Qiu, Z. Zhang, Y. Geng, and B. Li, “A
+unified generative framework for aspect-based sentiment
+analysis,” arXiv preprint arXiv:2106.04300, 2021.
+[3] C. Rudin, “Stop explaining black box machine learning
+models for high stakes decisions and use interpretable
+models instead,” Nature machine intelligence, vol. 1,
+no. 5, pp. 206–215, 2019.
+[4] A. Diwali, K. Saeedi, K. Dashtipour, M. Gogate, E. Cam-
+bria, and A. Hussain, “Sentiment analysis meets ex-
+plainable artificial intelligence: A survey on explain-
+able sentiment analysis,” IEEE Transactions on Affective
+Computing, vol. 15, no. 3, pp. 837–846, 2024.
+[5] M. Hu and B. Liu, “Mining and summarizing customer
+reviews,” in Proceedings of the 10th ACM SIGKDD
+International Conference on Knowledge Discovery and
+Data Mining. ACM, 2004, pp. 168–177.
+[6] G. Qiu, B. Liu, J. Bu, and C. Chen, “Opinion word
+expansion and target extraction through double propa-
+gation,” Computational Linguistics, vol. 37, no. 1, pp.
+9–27, 2011.
+[7] F. Z. Ruskanda, D. H. Widyantoro, and A. Purwarianti,
+“Sequential covering rule learning for language rule-
+based aspect extraction,” in 2019 International Confer-
+ence on Advanced Computer Science and Information
+Systems (ICACSIS). IEEE, 2019, pp. 229–234.
+[8] P. Mishra and S. K. Panda, “Dependency structure-
+based rules using root node technique for explicit aspect
+extraction from online reviews,” IEEE Access, vol. 11,
+pp. 65 117–65 137, 2023.
+[9] Y. Wang, M. Huang, X. Zhu, and L. Zhao, “Attention-
+based lstm for aspect-level sentiment classification,” in
+Proceedings of the 2016 conference on empirical meth-
+ods in natural language processing, 2016, pp. 606–615.
+[10] J. Devlin, M.-W. Chang, K. Lee, and K. Toutanova,
+“Bert: Pre-training of deep bidirectional transformers for
+language understanding,” in Proceedings of the 2019
+conference of the North American chapter of the asso-
+ciation for computational linguistics: human language
+technologies, volume 1 (long and short papers), 2019,
+pp. 4171–4186.
+[11] H. Fei, Y. Ren, Y. Zhang, and D. Ji, “Nonautoregres-
+sive encoder–decoder neural framework for end-to-end
+aspect-based sentiment triplet extraction,” IEEE Transac-
+tions on Neural Networks and Learning Systems, vol. 34,
+no. 9, pp. 5544–5556, 2021.
+[12] W. Zhang, X. Li, Y. Deng, L. Bing, and W. Lam, “A sur-
+vey on aspect-based sentiment analysis: Tasks, methods,
+and challenges,” IEEE Transactions on Knowledge and
+Data Engineering, vol. 35, no. 11, pp. 11 019–11 038,
+2022.
+[13] J. Yu, C. Gong, and R. Xia, “Cross-domain review gen-
+eration for aspect-based sentiment analysis,” in Findings
+of the Association for Computational Linguistics: ACL-
+IJCNLP 2021, 2021, pp. 4767–4777.
+[14] J. Yu, Q. Zhao, and R. Xia, “Cross-domain data aug-
+mentation with domain-adaptive language modeling for
+aspect-based sentiment analysis,” in Proceedings of the
+61st annual meeting of the association for computational
+linguistics (volume 1: long papers), 2023, pp. 1456–
+1470.
+[15] M. Pontiki, D. Galanis, J. Pavlopoulos, H. Papageorgiou,
+I. Androutsopoulos, and S. Manandhar, “SemEval-
+2014 task 4: Aspect based sentiment analysis,” in
+Proceedings of the 8th International Workshop on
+Semantic Evaluation (SemEval 2014), P. Nakov and
+T. Zesch, Eds. Dublin, Ireland: Association for
+Computational Linguistics, Aug. 2014, pp. 27–35.
+[Online]. Available: https://aclanthology.org/S14-2004/
+[16] M. Pontiki, D. Galanis, H. Papageorgiou, S. Manandhar,
+and I. Androutsopoulos, “SemEval-2015 task 12: Aspect
+based sentiment analysis,” in Proceedings of the
+9th International Workshop on Semantic Evaluation
+(SemEval 2015), P. Nakov, T. Zesch, D. Cer, and
+D. Jurgens, Eds. Denver, Colorado: Association for
+Computational Linguistics, Jun. 2015, pp. 486–495.
+[Online]. Available: https://aclanthology.org/S15-2082/
+[17] Y. Hou, J. Li, Z. He, A. Yan, X. Chen, and J. McAuley,
+“Bridging language and items for retrieval and recom-
+mendation,” arXiv preprint arXiv:2403.03952, 2024.
+[18] C. Hutto and E. Gilbert, “Vader: A parsimonious rule-
+based model for sentiment analysis of social media text,”
+in Proceedings of the International AAAI Conference on
+Web and Social Media, vol. 8, no. 1, 2014, pp. 216–225.
+[19] S. Poria, E. Cambria, L.-W. Ku, C. Gui, and A. Gelbukh,
+“A rule-based approach to aspect extraction from product
+reviews,” in Proceedings of the second workshop on nat-
+ural language processing for social media (SocialNLP),
+2014, pp. 28–37.
+[20] D. M. Powers, “Evaluation: from precision, recall and
+f-measure to roc, informedness, markedness and correla-
+tion,” arXiv preprint arXiv:2010.16061, 2020.
+2089

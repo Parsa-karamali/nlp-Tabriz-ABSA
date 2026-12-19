@@ -1,0 +1,2579 @@
+{
+  "generated_at_utc": "2026-12-18T15:05:20+00:00",
+  "description": "Curated sentence-level behavioural verification of the SP-ABSA engine (63 sentences; exact comparison of aspect, attribute, sentiment, pattern and negation flag).",
+  "fixture_path": "test_sentences.json",
+  "engine": {
+    "spacy_model": "en_core_web_lg",
+    "sentiment_analyzer": "NLTK VADER (two-stage: attribute isolation -> sentence context fallback)",
+    "vader_positive_threshold": 0.05,
+    "vader_negative_threshold": -0.05,
+    "lexicon_canonical_aspects": 848,
+    "lexicon_terms": 1556,
+    "similarity_threshold": 0.8
+  },
+  "summary": {
+    "total_cases": 63,
+    "passed": 63,
+    "failed": 0,
+    "pass_rate": 1.0,
+    "all_passed": true,
+    "unique_ids": true,
+    "unique_sentences": true,
+    "expected_triplets": 80,
+    "actual_triplets": 80
+  },
+  "pattern_counts_expected": {
+    "Conjoined Attributes": 7,
+    "Noun-Verb-Adjective": 42,
+    "Noun-Verb-Adverb": 5,
+    "Verb-Adjective-Noun": 13,
+    "Verb-Object Relation": 5,
+    "Verbless Fragment": 8
+  },
+  "pattern_counts_actual": {
+    "Conjoined Attributes": 7,
+    "Noun-Verb-Adjective": 42,
+    "Noun-Verb-Adverb": 5,
+    "Verb-Adjective-Noun": 13,
+    "Verb-Object Relation": 5,
+    "Verbless Fragment": 8
+  },
+  "sentiment_counts_expected": {
+    "negative": 28,
+    "neutral": 10,
+    "positive": 42
+  },
+  "sentiment_counts_actual": {
+    "negative": 28,
+    "neutral": 10,
+    "positive": 42
+  },
+  "coverage": {
+    "all_six_patterns_covered": true,
+    "patterns_expected": [
+      "Conjoined Attributes",
+      "Noun-Verb-Adjective",
+      "Noun-Verb-Adverb",
+      "Verb-Adjective-Noun",
+      "Verb-Object Relation",
+      "Verbless Fragment"
+    ],
+    "patterns_missing": [],
+    "negation_cases": 12,
+    "multi_aspect_cases": 14,
+    "multi_attribute_cases": 8,
+    "compound_aspect_cases": 10,
+    "noun_verb_adverb_cases": 5,
+    "verb_object_cases": 5,
+    "neutral_cases": 10,
+    "empty_impossible_cases": 6,
+    "multi_sentence_cases": 1,
+    "cases_with_negated_expected": 12
+  },
+  "cases": [
+    {
+      "id": "T001",
+      "category": "Noun-Verb-Adjective",
+      "sentence": "The screen is bright.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.4404,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T002",
+      "category": "Noun-Verb-Adjective",
+      "sentence": "The keyboard is terrible.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.4767,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"terrible\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ terrible."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T003",
+      "category": "Noun-Verb-Adjective · compound aspect",
+      "sentence": "The battery life is excellent.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5719,
+          "attribute_score": 0.5719,
+          "context_score": 0.5719,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"life\" is the nominal subject (nsubj) of 'is', and \"excellent\" is its adjectival complement (acomp): life ←nsubj— is —acomp→ excellent."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T004",
+      "category": "Noun-Verb-Adjective · neutral",
+      "sentence": "The laptop is expensive.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "expensive",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "expensive",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"laptop\" is the nominal subject (nsubj) of 'is', and \"expensive\" is its adjectival complement (acomp): laptop ←nsubj— is —acomp→ expensive."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T005",
+      "category": "Noun-Verb-Adjective · neutral",
+      "sentence": "The screen is rectangular.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "rectangular",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "rectangular",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"rectangular\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ rectangular."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T006",
+      "category": "Noun-Verb-Adjective",
+      "sentence": "The webcam is blurry.",
+      "expected": [
+        {
+          "aspect": "webcam",
+          "attribute": "blurry",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "webcam",
+          "aspect_surface": "webcam",
+          "attribute": "blurry",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.1027,
+          "attribute_score": -0.1027,
+          "context_score": -0.1027,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"webcam\" is the nominal subject (nsubj) of 'is', and \"blurry\" is its adjectival complement (acomp): webcam ←nsubj— is —acomp→ blurry."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T007",
+      "category": "Noun-Verb-Adjective",
+      "sentence": "Windows is frustrating.",
+      "expected": [
+        {
+          "aspect": "windows",
+          "attribute": "frustrating",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "windows",
+          "aspect_surface": "windows",
+          "attribute": "frustrating",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4404,
+          "attribute_score": -0.4404,
+          "context_score": -0.4404,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"windows\" is the nominal subject (nsubj) of 'is', and \"frustrating\" is its adjectival complement (acomp): windows ←nsubj— is —acomp→ frustrating."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T008",
+      "category": "Noun-Verb-Adjective",
+      "sentence": "The trackpad is responsive.",
+      "expected": [
+        {
+          "aspect": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "trackpad",
+          "aspect_surface": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3612,
+          "attribute_score": 0.3612,
+          "context_score": 0.3612,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"trackpad\" is the nominal subject (nsubj) of 'is', and \"responsive\" is its adjectival complement (acomp): trackpad ←nsubj— is —acomp→ responsive."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T009",
+      "category": "Negation",
+      "sentence": "The screen is not bright.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": -0.3412,
+          "context_score": -0.3412,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T010",
+      "category": "Negation",
+      "sentence": "The keyboard is not comfortable.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.4023,
+          "attribute_score": -0.4023,
+          "context_score": -0.4023,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"comfortable\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ comfortable."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T011",
+      "category": "Negation · compound aspect",
+      "sentence": "The battery life is not good.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "good",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "good",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": -0.3412,
+          "context_score": -0.3412,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"life\" is the nominal subject (nsubj) of 'is', and \"good\" is its adjectival complement (acomp): life ←nsubj— is —acomp→ good."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T012",
+      "category": "Negation · Verb-Adjective-Noun",
+      "sentence": "It is not a good keyboard.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "good",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "good",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": -0.3412,
+          "context_score": -0.3412,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"good\" is an adjectival modifier (amod) of 'keyboard'; \"keyboard\" is in a attr position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T013",
+      "category": "Negation · double-negative-like reversal",
+      "sentence": "The keyboard isn't bad.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "bad",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "bad",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "n't",
+          "score": 0.431,
+          "attribute_score": 0.431,
+          "context_score": 0.431,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"bad\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ bad."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T014",
+      "category": "Negation · reversal to positive",
+      "sentence": "The screen is not bad.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bad",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bad",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": 0.431,
+          "attribute_score": 0.431,
+          "context_score": 0.431,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bad\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bad."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T015",
+      "category": "Negation · neutral",
+      "sentence": "The screen is not sharp.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "sharp",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "sharp",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"sharp\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ sharp."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T016",
+      "category": "Negation · neutral",
+      "sentence": "The software is never reliable.",
+      "expected": [
+        {
+          "aspect": "software",
+          "attribute": "reliable",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "software",
+          "aspect_surface": "software",
+          "attribute": "reliable",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "never",
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"software\" is the nominal subject (nsubj) of 'is', and \"reliable\" is its adjectival complement (acomp): software ←nsubj— is —acomp→ reliable."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T017",
+      "category": "Negation · multi-aspect (paper Example 1)",
+      "sentence": "The keyboard is not comfortable and the trackpad isn't responsive.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        },
+        {
+          "aspect": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.4023,
+          "attribute_score": -0.4023,
+          "context_score": -0.5875,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"comfortable\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ comfortable."
+        },
+        {
+          "aspect": "trackpad",
+          "aspect_surface": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "n't",
+          "score": -0.2755,
+          "attribute_score": -0.2755,
+          "context_score": -0.5875,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"trackpad\" is the nominal subject (nsubj) of 'is', and \"responsive\" is its adjectival complement (acomp): trackpad ←nsubj— is —acomp→ responsive."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T018",
+      "category": "Negation · multi-aspect",
+      "sentence": "The display is not bright and the speakers are not loud.",
+      "expected": [
+        {
+          "aspect": "display",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        },
+        {
+          "aspect": "speakers",
+          "attribute": "loud",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "display",
+          "aspect_surface": "display",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": -0.3412,
+          "context_score": -0.3412,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"display\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): display ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "speakers",
+          "aspect_surface": "speakers",
+          "attribute": "loud",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": 0.0,
+          "context_score": -0.3412,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"speakers\" is the nominal subject (nsubj) of 'are', and \"loud\" is its adjectival complement (acomp): speakers ←nsubj— are —acomp→ loud."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T019",
+      "category": "Negation · multi-attribute / conjoined",
+      "sentence": "The keyboard is good but not great.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "good",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "great",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "good",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": -0.5409,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"good\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ good."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "great",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.5096,
+          "attribute_score": -0.5096,
+          "context_score": -0.5409,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"great\" is coordinated (conj) with 'good', and both are predicative attributes of 'is' whose subject is \"keyboard\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T020",
+      "category": "Negation · conjoined · neutral-lexicon attribute",
+      "sentence": "The screen is not bright and not sharp.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": true
+        },
+        {
+          "aspect": "screen",
+          "attribute": "sharp",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "negated": true
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": -0.3412,
+          "context_score": -0.3412,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "sharp",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": true,
+          "negation_cue": "not",
+          "score": -0.3412,
+          "attribute_score": 0.0,
+          "context_score": -0.3412,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"sharp\" is coordinated (conj) with 'bright', and both are predicative attributes of 'is' whose subject is \"screen\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T021",
+      "category": "Verb-Adjective-Noun (paper Table I example)",
+      "sentence": "It has a beautiful keyboard.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5994,
+          "attribute_score": 0.5994,
+          "context_score": 0.5994,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"beautiful\" is an adjectival modifier (amod) of 'keyboard'; \"keyboard\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T022",
+      "category": "Verb-Adjective-Noun",
+      "sentence": "It has a gorgeous screen.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "gorgeous",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "gorgeous",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6124,
+          "attribute_score": 0.6124,
+          "context_score": 0.6124,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"gorgeous\" is an adjectival modifier (amod) of 'screen'; \"screen\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T023",
+      "category": "Verb-Adjective-Noun",
+      "sentence": "It has a terrible fan.",
+      "expected": [
+        {
+          "aspect": "fan",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "fan",
+          "aspect_surface": "fan",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.2023,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"terrible\" is an adjectival modifier (amod) of 'fan'; \"fan\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T024",
+      "category": "Verb-Adjective-Noun · pronoun standardisation",
+      "sentence": "It is a great laptop.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.6249,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"great\" is an adjectival modifier (amod) of 'laptop'; \"laptop\" is in a attr position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T025",
+      "category": "Verb-Adjective-Noun · shared adjective on conjoined nouns",
+      "sentence": "It has a beautiful screen and keyboard.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5994,
+          "attribute_score": 0.5994,
+          "context_score": 0.5994,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"beautiful\" is an adjectival modifier (amod) of 'screen'; \"screen\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "beautiful",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5994,
+          "attribute_score": 0.5994,
+          "context_score": 0.5994,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"beautiful\" is an adjectival modifier (amod) of 'screen'; \"keyboard\" is a conjunct of that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T026",
+      "category": "Verb-Adjective-Noun · conjoined nouns with distinct adjectives",
+      "sentence": "The laptop has a great screen and a poor keyboard.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "poor",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.25,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"great\" is an adjectival modifier (amod) of 'screen'; \"screen\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "poor",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": 0.25,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"poor\" is an adjectival modifier (amod) of 'screen'; \"keyboard\" is a conjunct of that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T027",
+      "category": "Verb-Adjective-Noun · multi-aspect",
+      "sentence": "The laptop features a bright screen and a comfortable keyboard.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.7351,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"bright\" is an adjectival modifier (amod) of 'screen'; \"screen\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5106,
+          "attribute_score": 0.5106,
+          "context_score": 0.7351,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"comfortable\" is an adjectival modifier (amod) of 'screen'; \"keyboard\" is a conjunct of that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T028",
+      "category": "Verb-Adjective-Noun · compound aspect",
+      "sentence": "It has a poor battery life.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "poor",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "poor",
+          "sentiment": "negative",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.4767,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"poor\" is an adjectival modifier (amod) of 'life'; \"life\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T029",
+      "category": "Verb-Adjective-Noun",
+      "sentence": "This laptop has a nice keyboard.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "nice",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "nice",
+          "sentiment": "positive",
+          "pattern": "Verb-Adjective-Noun",
+          "pattern_function": "check_van_amod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4215,
+          "attribute_score": 0.4215,
+          "context_score": 0.4215,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"nice\" is an adjectival modifier (amod) of 'keyboard'; \"keyboard\" is in a dobj position that noun phrase. The adjective modifies the noun, not a predicate."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T030",
+      "category": "Noun-Verb-Adverb (paper Table I example)",
+      "sentence": "The software works flawlessly.",
+      "expected": [
+        {
+          "aspect": "software",
+          "attribute": "flawlessly",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adverb",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "software",
+          "aspect_surface": "software",
+          "attribute": "flawlessly",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adverb",
+          "pattern_function": "check_nva_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.2023,
+          "attribute_score": 0.2023,
+          "context_score": 0.2023,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"software\" is the nominal subject (nsubj) of 'works', and \"flawlessly\" is an adverbial modifier (advmod) describing how that verb is performed."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T031",
+      "category": "Noun-Verb-Adverb",
+      "sentence": "The laptop performs well.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "well",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adverb",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "well",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adverb",
+          "pattern_function": "check_nva_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.2732,
+          "attribute_score": 0.2732,
+          "context_score": 0.2732,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"laptop\" is the nominal subject (nsubj) of 'performs', and \"well\" is an adverbial modifier (advmod) describing how that verb is performed."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T032",
+      "category": "Noun-Verb-Adverb · alias resolution · neutral",
+      "sentence": "The battery drains quickly.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "quickly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery",
+          "attribute": "quickly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "pattern_function": "check_nva_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"battery\" is the nominal subject (nsubj) of 'drains', and \"quickly\" is an adverbial modifier (advmod) describing how that verb is performed."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T033",
+      "category": "Noun-Verb-Adverb · neutral",
+      "sentence": "The laptop runs quietly.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "quietly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "quietly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "pattern_function": "check_nva_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"laptop\" is the nominal subject (nsubj) of 'runs', and \"quietly\" is an adverbial modifier (advmod) describing how that verb is performed."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T034",
+      "category": "Noun-Verb-Adverb · neutral",
+      "sentence": "The touchpad responds poorly.",
+      "expected": [
+        {
+          "aspect": "touchpad",
+          "attribute": "poorly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "touchpad",
+          "aspect_surface": "touchpad",
+          "attribute": "poorly",
+          "sentiment": "neutral",
+          "pattern": "Noun-Verb-Adverb",
+          "pattern_function": "check_nva_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"touchpad\" is the nominal subject (nsubj) of 'responds', and \"poorly\" is an adverbial modifier (advmod) describing how that verb is performed."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T035",
+      "category": "Verbless Fragment",
+      "sentence": "Great screen.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.6249,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"great\" is an adjectival modifier (amod) applied directly to \"screen\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T036",
+      "category": "Verbless Fragment",
+      "sentence": "Terrible keyboard.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.4767,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"terrible\" is an adjectival modifier (amod) applied directly to \"keyboard\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T037",
+      "category": "Verbless Fragment · neutral",
+      "sentence": "Fast laptop.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "fast",
+          "sentiment": "neutral",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "fast",
+          "sentiment": "neutral",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"fast\" is an adjectival modifier (amod) applied directly to \"laptop\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T038",
+      "category": "Verbless Fragment · multi-attribute",
+      "sentence": "A bright, clear display.",
+      "expected": [
+        {
+          "aspect": "display",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        },
+        {
+          "aspect": "display",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "display",
+          "aspect_surface": "display",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"bright\" is an adjectival modifier (amod) applied directly to \"display\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        },
+        {
+          "aspect": "display",
+          "aspect_surface": "display",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3818,
+          "attribute_score": 0.3818,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"clear\" is an adjectival modifier (amod) applied directly to \"display\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T039",
+      "category": "Verbless Fragment · multi-aspect",
+      "sentence": "Excellent screen and terrible keyboard.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5719,
+          "attribute_score": 0.5719,
+          "context_score": 0.1531,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"excellent\" is an adjectival modifier (amod) applied directly to \"screen\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": 0.1531,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"terrible\" is an adjectival modifier (amod) applied directly to \"keyboard\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T040",
+      "category": "Conjoined Attributes (paper Table I example)",
+      "sentence": "The screen is bright and clear.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "screen",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3818,
+          "attribute_score": 0.3818,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"clear\" is coordinated (conj) with 'bright', and both are predicative attributes of 'is' whose subject is \"screen\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T041",
+      "category": "Conjoined Attributes · multi-attribute",
+      "sentence": "The keyboard is comfortable but noisy.",
+      "expected": [
+        {
+          "aspect": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "noisy",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "comfortable",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5106,
+          "attribute_score": 0.5106,
+          "context_score": 0.0258,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"comfortable\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ comfortable."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "noisy",
+          "sentiment": "negative",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.1779,
+          "attribute_score": -0.1779,
+          "context_score": 0.0258,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"noisy\" is coordinated (conj) with 'comfortable', and both are predicative attributes of 'is' whose subject is \"keyboard\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T042",
+      "category": "Conjoined Attributes · verbless noun phrase",
+      "sentence": "A bright and clear screen.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "negated": false
+        },
+        {
+          "aspect": "screen",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Verbless Fragment",
+          "pattern_function": "check_verbless_an_na",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"bright\" is an adjectival modifier (amod) applied directly to \"screen\" in a verbless noun phrase (no VERB/AUX token in the sentence)."
+        },
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "clear",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3818,
+          "attribute_score": 0.3818,
+          "context_score": 0.6705,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"clear\" is coordinated (conj) with 'bright'; both adjectives modify the verbless noun phrase \"screen\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T043",
+      "category": "Conjoined Attributes · multi-attribute",
+      "sentence": "The trackpad is responsive and accurate.",
+      "expected": [
+        {
+          "aspect": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "trackpad",
+          "attribute": "accurate",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "trackpad",
+          "aspect_surface": "trackpad",
+          "attribute": "responsive",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3612,
+          "attribute_score": 0.3612,
+          "context_score": 0.3612,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"trackpad\" is the nominal subject (nsubj) of 'is', and \"responsive\" is its adjectival complement (acomp): trackpad ←nsubj— is —acomp→ responsive."
+        },
+        {
+          "aspect": "trackpad",
+          "aspect_surface": "trackpad",
+          "attribute": "accurate",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.3612,
+          "attribute_score": 0.0,
+          "context_score": 0.3612,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"accurate\" is coordinated (conj) with 'responsive', and both are predicative attributes of 'is' whose subject is \"trackpad\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T044",
+      "category": "Conjoined Attributes · multi-attribute",
+      "sentence": "The screen is gorgeous and bright.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "gorgeous",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "gorgeous",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6124,
+          "attribute_score": 0.6124,
+          "context_score": 0.7845,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"gorgeous\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ gorgeous."
+        },
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Conjoined Attributes",
+          "pattern_function": "check_conjoined_attribute",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.7845,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"bright\" is coordinated (conj) with 'gorgeous', and both are predicative attributes of 'is' whose subject is \"screen\"."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T045",
+      "category": "Verb-Object Relation (paper Table I example) · neutral",
+      "sentence": "The update drains the battery.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "drains",
+          "sentiment": "neutral",
+          "pattern": "Verb-Object Relation",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery",
+          "attribute": "drains",
+          "sentiment": "neutral",
+          "pattern": "Verb-Object Relation",
+          "pattern_function": "check_verb_dobj_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "'drains' takes \"battery\" as its direct object (dobj); with no adverbial modifier present, the verb itself is the attribute of the relation."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T046",
+      "category": "Verb-Object Relation",
+      "sentence": "The update kills the battery.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "kills",
+          "sentiment": "negative",
+          "pattern": "Verb-Object Relation",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery",
+          "attribute": "kills",
+          "sentiment": "negative",
+          "pattern": "Verb-Object Relation",
+          "pattern_function": "check_verb_dobj_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.5423,
+          "attribute_score": -0.5423,
+          "context_score": -0.5423,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "'kills' takes \"battery\" as its direct object (dobj); with no adverbial modifier present, the verb itself is the attribute of the relation."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T047",
+      "category": "Verb-Object Relation (paper Example 3) · adverb · neutral",
+      "sentence": "The new update drains the battery life too quickly.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "quickly",
+          "sentiment": "neutral",
+          "pattern": "Verb-Object Relation",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "quickly",
+          "sentiment": "neutral",
+          "pattern": "Verb-Object Relation",
+          "pattern_function": "check_verb_dobj_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.0,
+          "attribute_score": 0.0,
+          "context_score": 0.0,
+          "sentiment_stage": "context",
+          "dependency_explanation": "'drains' takes \"life\" as its direct object (dobj), and \"quickly\" is an adverbial modifier (advmod) describing that action. The attribute is the manner/degree of the verb-object relation, not a static property."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T048",
+      "category": "Verb-Object Relation · adverb",
+      "sentence": "The update kills the battery too quickly.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "quickly",
+          "sentiment": "negative",
+          "pattern": "Verb-Object Relation",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery",
+          "attribute": "quickly",
+          "sentiment": "negative",
+          "pattern": "Verb-Object Relation",
+          "pattern_function": "check_verb_dobj_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.5423,
+          "attribute_score": 0.0,
+          "context_score": -0.5423,
+          "sentiment_stage": "context",
+          "dependency_explanation": "'kills' takes \"battery\" as its direct object (dobj), and \"quickly\" is an adverbial modifier (advmod) describing that action. The attribute is the manner/degree of the verb-object relation, not a static property."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T049",
+      "category": "Verb-Object Relation · verb-as-attribute",
+      "sentence": "I love this laptop!",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "love",
+          "sentiment": "positive",
+          "pattern": "Verb-Object Relation",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "love",
+          "sentiment": "positive",
+          "pattern": "Verb-Object Relation",
+          "pattern_function": "check_verb_dobj_advmod",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6369,
+          "attribute_score": 0.6369,
+          "context_score": 0.6696,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "'love' takes \"laptop\" as its direct object (dobj); with no adverbial modifier present, the verb itself is the attribute of the relation."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T050",
+      "category": "Multi-aspect",
+      "sentence": "The screen is bright, but the keyboard is terrible.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": -0.4939,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.4939,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"terrible\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ terrible."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T051",
+      "category": "Multi-aspect",
+      "sentence": "The battery life is good but the fan is noisy.",
+      "expected": [
+        {
+          "aspect": "battery life",
+          "attribute": "good",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "fan",
+          "attribute": "noisy",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "good",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.431,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"life\" is the nominal subject (nsubj) of 'is', and \"good\" is its adjectival complement (acomp): life ←nsubj— is —acomp→ good."
+        },
+        {
+          "aspect": "fan",
+          "aspect_surface": "fan",
+          "attribute": "noisy",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.1779,
+          "attribute_score": -0.1779,
+          "context_score": 0.431,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"fan\" is the nominal subject (nsubj) of 'is', and \"noisy\" is its adjectival complement (acomp): fan ←nsubj— is —acomp→ noisy."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T052",
+      "category": "Multi-aspect · three aspect clauses",
+      "sentence": "The software is bad, the screen is dim, and the fan is loud.",
+      "expected": [
+        {
+          "aspect": "software",
+          "attribute": "bad",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "screen",
+          "attribute": "dim",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "fan",
+          "attribute": "loud",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "software",
+          "aspect_surface": "software",
+          "attribute": "bad",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.5423,
+          "attribute_score": -0.5423,
+          "context_score": -0.296,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"software\" is the nominal subject (nsubj) of 'is', and \"bad\" is its adjectival complement (acomp): software ←nsubj— is —acomp→ bad."
+        },
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "dim",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.296,
+          "attribute_score": 0.0,
+          "context_score": -0.296,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"dim\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ dim."
+        },
+        {
+          "aspect": "fan",
+          "aspect_surface": "fan",
+          "attribute": "loud",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.296,
+          "attribute_score": 0.0,
+          "context_score": -0.296,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"fan\" is the nominal subject (nsubj) of 'is', and \"loud\" is its adjectival complement (acomp): fan ←nsubj— is —acomp→ loud."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T053",
+      "category": "Multi-aspect · conjoined subjects",
+      "sentence": "The screen and keyboard are great.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.6249,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'are', and \"great\" is its adjectival complement (acomp): screen ←nsubj— are —acomp→ great."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.6249,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is a conjunct of the subject 'screen'; together they share the verb 'are', and \"great\" is its adjectival complement (nsubj + acomp)."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T054",
+      "category": "Multi-aspect · discourse adverb must not be an attribute",
+      "sentence": "The price is high; however, the performance is excellent.",
+      "expected": [
+        {
+          "aspect": "price",
+          "attribute": "high",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "performance",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "price",
+          "aspect_surface": "price",
+          "attribute": "high",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5719,
+          "attribute_score": 0.0,
+          "context_score": 0.5719,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"price\" is the nominal subject (nsubj) of 'is', and \"high\" is its adjectival complement (acomp): price ←nsubj— is —acomp→ high."
+        },
+        {
+          "aspect": "performance",
+          "aspect_surface": "performance",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5719,
+          "attribute_score": 0.5719,
+          "context_score": 0.5719,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"performance\" is the nominal subject (nsubj) of 'is', and \"excellent\" is its adjectival complement (acomp): performance ←nsubj— is —acomp→ excellent."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T055",
+      "category": "Multi-sentence input",
+      "sentence": "The screen is bright. The keyboard is terrible.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.4404,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "keyboard",
+          "aspect_surface": "keyboard",
+          "attribute": "terrible",
+          "sentiment": "negative",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": -0.4767,
+          "attribute_score": -0.4767,
+          "context_score": -0.4767,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"keyboard\" is the nominal subject (nsubj) of 'is', and \"terrible\" is its adjectival complement (acomp): keyboard ←nsubj— is —acomp→ terrible."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T056",
+      "category": "Multi-aspect",
+      "sentence": "The laptop is great and the price is reasonable.",
+      "expected": [
+        {
+          "aspect": "laptop",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "price",
+          "attribute": "reasonable",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "laptop",
+          "aspect_surface": "laptop",
+          "attribute": "great",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.6249,
+          "context_score": 0.6249,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"laptop\" is the nominal subject (nsubj) of 'is', and \"great\" is its adjectival complement (acomp): laptop ←nsubj— is —acomp→ great."
+        },
+        {
+          "aspect": "price",
+          "aspect_surface": "price",
+          "attribute": "reasonable",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.6249,
+          "attribute_score": 0.0,
+          "context_score": 0.6249,
+          "sentiment_stage": "context",
+          "dependency_explanation": "\"price\" is the nominal subject (nsubj) of 'is', and \"reasonable\" is its adjectival complement (acomp): price ←nsubj— is —acomp→ reasonable."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T057",
+      "category": "Multi-aspect · compound aspect",
+      "sentence": "The screen is bright, and the battery life is excellent.",
+      "expected": [
+        {
+          "aspect": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        },
+        {
+          "aspect": "battery life",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "negated": false
+        }
+      ],
+      "actual": [
+        {
+          "aspect": "screen",
+          "aspect_surface": "screen",
+          "attribute": "bright",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.4404,
+          "attribute_score": 0.4404,
+          "context_score": 0.765,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"screen\" is the nominal subject (nsubj) of 'is', and \"bright\" is its adjectival complement (acomp): screen ←nsubj— is —acomp→ bright."
+        },
+        {
+          "aspect": "battery life",
+          "aspect_surface": "battery life",
+          "attribute": "excellent",
+          "sentiment": "positive",
+          "pattern": "Noun-Verb-Adjective",
+          "pattern_function": "check_nva_acomp",
+          "negated": false,
+          "negation_cue": null,
+          "score": 0.5719,
+          "attribute_score": 0.5719,
+          "context_score": 0.765,
+          "sentiment_stage": "attribute",
+          "dependency_explanation": "\"life\" is the nominal subject (nsubj) of 'is', and \"excellent\" is its adjectival complement (acomp): life ←nsubj— is —acomp→ excellent."
+        }
+      ],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T058",
+      "category": "Empty / impossible case",
+      "sentence": "The weather is nice today.",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T059",
+      "category": "Empty / impossible case · out-of-lexicon alias",
+      "sentence": "The battery is in the box.",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T060",
+      "category": "Empty / impossible case · out-of-domain aspect",
+      "sentence": "The chair is comfortable.",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T061",
+      "category": "Empty / impossible case · no opinion attribute",
+      "sentence": "The keyboard works.",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T062",
+      "category": "Empty / impossible case · no opinion attribute",
+      "sentence": "The screen is on the desk.",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    },
+    {
+      "id": "T063",
+      "category": "Empty / impossible case · empty input",
+      "sentence": "",
+      "expected": [],
+      "actual": [],
+      "passed": true,
+      "missing": [],
+      "extra": []
+    }
+  ]
+}

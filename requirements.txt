@@ -1,0 +1,36 @@
+# SP-ABSA research project - pinned direct dependencies (Python 3.11)
+# Install into a fresh virtual environment from the project root:
+#   python -m venv .venv
+#   .venv\Scripts\python.exe -m pip install --upgrade pip
+#   .venv\Scripts\python.exe -m pip install -r requirements.txt
+
+# Core NLP and data
+spacy==3.8.21
+en-core-web-lg @ https://github.com/explosion/spacy-models/releases/download/en_core_web_lg-3.8.0/en_core_web_lg-3.8.0-py3-none-any.whl
+nltk==3.10.4
+numpy==2.4.6
+pandas==3.1.2
+
+# Visualisation and analytics
+matplotlib==3.11.2
+seaborn==0.13.2
+networkx==3.6.1
+plotly==7.2.0
+pillow==13.0.0
+
+# Streamlit dashboard
+streamlit==1.68.0
+
+# Notebook authoring and execution
+nbformat==5.11.1
+nbconvert==7.18.0
+nbclient==0.11.0
+ipykernel==7.4.0
+tqdm==4.70.2
+
+# Automated tests
+pytest==9.2.0
+
+# Browser end-to-end smoke test (scripts/ui_smoke_test.py)
+playwright==1.66.0
+pywinpty==3.1.2; sys_platform == "win32"

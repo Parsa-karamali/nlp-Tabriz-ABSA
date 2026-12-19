@@ -1,0 +1,3230 @@
+{
+  "metadata": {
+    "algorithm": "SP-ABSA Algorithm 1 (single-pass hybrid clustering)",
+    "spacy_model": "en_core_web_lg",
+    "similarity_threshold": 0.8,
+    "semantic_condition": "cosine similarity of spaCy word vectors > threshold",
+    "morphological_condition": "at least one phrase is multi-word and one phrase is a substring of the other",
+    "canonical_selection": "most frequent member in each cluster (alphabetical tie-break)",
+    "min_aspect_length": 3,
+    "corpus_sentences": 1453,
+    "canonical_aspects": 848,
+    "lexicon_terms": 1556,
+    "generated_at_utc": "2026-12-17T13:17:05+00:00",
+    "filtering": {
+      "raw_unique": 1624,
+      "raw_mentions": 4156,
+      "kept_unique": 1556,
+      "kept_mentions": 3756,
+      "removed_unique": 68,
+      "removed_mentions": 400,
+      "removed_by_reason": {
+        "generic_term": {
+          "unique": 31,
+          "mentions": 261,
+          "examples": [
+            "bit",
+            "day",
+            "days",
+            "item",
+            "items",
+            "kind",
+            "lot",
+            "lots",
+            "month",
+            "months"
+          ]
+        },
+        "too_short": {
+          "unique": 20,
+          "mentions": 82,
+          "examples": [
+            "%",
+            "*",
+            "+",
+            "-",
+            "cd",
+            "ex",
+            "g",
+            "gb",
+            "hd",
+            "hp"
+          ]
+        },
+        "stop_word": {
+          "unique": 17,
+          "mentions": 57,
+          "examples": [
+            "a",
+            "amount",
+            "back",
+            "bottom",
+            "ca",
+            "call",
+            "front",
+            "go",
+            "make",
+            "may"
+          ]
+        }
+      }
+    },
+    "raw_unique_candidates": 1624,
+    "filtered_unique_candidates": 1556
+  },
+  "top_clusters": [
+    {
+      "canonical": "computer",
+      "frequency": 133,
+      "total_frequency": 155,
+      "size": 17,
+      "members": [
+        {
+          "term": "computer",
+          "frequency": 133,
+          "is_canonical": true
+        },
+        {
+          "term": "computers",
+          "frequency": 7,
+          "is_canonical": false
+        },
+        {
+          "term": "brand computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer gamers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer gaming",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer person",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer printer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computers drives",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell computers stars",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gateway computers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "home computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac computers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "size computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "squaretrade year computer accidental protection warranty",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows computers",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "laptop",
+      "frequency": 106,
+      "total_frequency": 155,
+      "size": 26,
+      "members": [
+        {
+          "term": "laptop",
+          "frequency": 106,
+          "is_canonical": true
+        },
+        {
+          "term": "laptops",
+          "frequency": 11,
+          "is_canonical": false
+        },
+        {
+          "term": "notebook",
+          "frequency": 11,
+          "is_canonical": false
+        },
+        {
+          "term": "hp laptop",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "pc laptops",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "alienware laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "backpack laptop bag",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "brand laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "end laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gaming laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "great laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "inch laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop customer services",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop price",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop value",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptops phones",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook notebook",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pro laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "starter laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "toshiba laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows laptops",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "screen",
+      "frequency": 66,
+      "total_frequency": 95,
+      "size": 22,
+      "members": [
+        {
+          "term": "screen",
+          "frequency": 66,
+          "is_canonical": true
+        },
+        {
+          "term": "screen size",
+          "frequency": 6,
+          "is_canonical": false
+        },
+        {
+          "term": "inch screen",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "lcd screen",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "screens",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "display screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gb ram screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "glass screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ince screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "keys screen display",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "led screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen brightness",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen graphics",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen hinges",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen resolution",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen resolutions",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen video resolution",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "stock screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "touch screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "way screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows touchscreen functions",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "keyboard",
+      "frequency": 53,
+      "total_frequency": 63,
+      "size": 10,
+      "members": [
+        {
+          "term": "keyboard",
+          "frequency": 53,
+          "is_canonical": true
+        },
+        {
+          "term": "apple keyboard",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "flatline keyboard",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hardware keyboard issues",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "island keyboard",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "keyboard function",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "keyboard functions",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "keyboard speaker grill",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "layout keyboard",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "pc keyboard",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "price",
+      "frequency": 51,
+      "total_frequency": 62,
+      "size": 10,
+      "members": [
+        {
+          "term": "price",
+          "frequency": 51,
+          "is_canonical": true
+        },
+        {
+          "term": "price tag",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "premium price",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price offer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price point appearance",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price premium",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price range",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price shipping",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price showing",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "price value",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "battery life",
+      "frequency": 49,
+      "total_frequency": 95,
+      "size": 6,
+      "members": [
+        {
+          "term": "battery life",
+          "frequency": 49,
+          "is_canonical": true
+        },
+        {
+          "term": "battery",
+          "frequency": 37,
+          "is_canonical": false
+        },
+        {
+          "term": "life battery",
+          "frequency": 4,
+          "is_canonical": false
+        },
+        {
+          "term": "hour battery life",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "life",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "battery lifetime",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "mac",
+      "frequency": 47,
+      "total_frequency": 116,
+      "size": 35,
+      "members": [
+        {
+          "term": "mac",
+          "frequency": 47,
+          "is_canonical": true
+        },
+        {
+          "term": "macbook pro",
+          "frequency": 19,
+          "is_canonical": false
+        },
+        {
+          "term": "mac os",
+          "frequency": 9,
+          "is_canonical": false
+        },
+        {
+          "term": "mac mini",
+          "frequency": 8,
+          "is_canonical": false
+        },
+        {
+          "term": "mac book",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "mac software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "asus gaming machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "desktop machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "imac mc309ll a",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac buyer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac ecosystem",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac offers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac office",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac osx",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac pro",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac product",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac snow leopard o s",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac tutorials",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac version",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook book",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook form",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook notebooks",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pro spectrum",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pros",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "machine profile",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "media machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mini mac",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "office mac applications",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "performace increase",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "phone machouse",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "time machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "toshiba machines",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows machine",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "features",
+      "frequency": 40,
+      "total_frequency": 50,
+      "size": 3,
+      "members": [
+        {
+          "term": "features",
+          "frequency": 40,
+          "is_canonical": true
+        },
+        {
+          "term": "feature",
+          "frequency": 9,
+          "is_canonical": false
+        },
+        {
+          "term": "tech features",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "windows",
+      "frequency": 40,
+      "total_frequency": 69,
+      "size": 24,
+      "members": [
+        {
+          "term": "windows",
+          "frequency": 40,
+          "is_canonical": true
+        },
+        {
+          "term": "windows starter",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "windows home premium",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows server enterprise",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows system",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows update",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "base windows starter",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "microsoft windows",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "times windows loads",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows applications",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows linux user",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows logon",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows media",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows movie maker",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows operating system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows operating systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows problems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows set up",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows updates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows user",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows vista",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp professional",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp sp2",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "problem",
+      "frequency": 37,
+      "total_frequency": 73,
+      "size": 7,
+      "members": [
+        {
+          "term": "problem",
+          "frequency": 37,
+          "is_canonical": true
+        },
+        {
+          "term": "problems",
+          "frequency": 29,
+          "is_canonical": false
+        },
+        {
+          "term": "hardware problems",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "power supply problem",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "lock problems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "motherboard problems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "software problems",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "performance",
+      "frequency": 34,
+      "total_frequency": 39,
+      "size": 6,
+      "members": [
+        {
+          "term": "performance",
+          "frequency": 34,
+          "is_canonical": true
+        },
+        {
+          "term": "gaming performance",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hardware performance",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "performance boost",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "performance specs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system performance",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "drive",
+      "frequency": 31,
+      "total_frequency": 56,
+      "size": 18,
+      "members": [
+        {
+          "term": "drive",
+          "frequency": 31,
+          "is_canonical": true
+        },
+        {
+          "term": "cd drive",
+          "frequency": 5,
+          "is_canonical": false
+        },
+        {
+          "term": "disc drive",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "dvd drive",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "cd dvd drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "disk drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drive network lights",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drive space",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "driver updates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drivers applications dvd",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drives",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dvd drive firewire port",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gb drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hardware drivers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "lacie drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "lot memory drive space",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ssd drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "stock gb drive",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "quality",
+      "frequency": 28,
+      "total_frequency": 45,
+      "size": 15,
+      "members": [
+        {
+          "term": "quality",
+          "frequency": 28,
+          "is_canonical": true
+        },
+        {
+          "term": "build quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "construction quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "product quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "amazing quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "definition quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "graphics quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "picture quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality components",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality engineering design",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality gaming",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality videos",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality web cam",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "speaker quality",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "size",
+      "frequency": 28,
+      "total_frequency": 29,
+      "size": 2,
+      "members": [
+        {
+          "term": "size",
+          "frequency": 28,
+          "is_canonical": true
+        },
+        {
+          "term": "size weight",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "software",
+      "frequency": 27,
+      "total_frequency": 44,
+      "size": 15,
+      "members": [
+        {
+          "term": "software",
+          "frequency": 27,
+          "is_canonical": true
+        },
+        {
+          "term": "antivirus software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "ilife software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "junk software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "garmin gps software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "grade software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "leftover pc software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "microsoft software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "music software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "printer software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "software options",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "software packages",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "sony sonic stage software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "trial software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "web programming software",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "programs",
+      "frequency": 26,
+      "total_frequency": 43,
+      "size": 9,
+      "members": [
+        {
+          "term": "programs",
+          "frequency": 26,
+          "is_canonical": true
+        },
+        {
+          "term": "program",
+          "frequency": 10,
+          "is_canonical": false
+        },
+        {
+          "term": "background programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "bit programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "design programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "junk programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "office programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "photoshop aftereffects programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "virus protection programs",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "apple",
+      "frequency": 22,
+      "total_frequency": 48,
+      "size": 21,
+      "members": [
+        {
+          "term": "apple",
+          "frequency": 22,
+          "is_canonical": true
+        },
+        {
+          "term": "apple store",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "apple applications",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple care",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple products",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple systems",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple associates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple care plan",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple device",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple display",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple engineers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple name",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple navigation",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple os",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple osx functions",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple powerbooks",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple saving grace",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple support",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple team",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple website",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "document creation apple",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "machine",
+      "frequency": 21,
+      "total_frequency": 23,
+      "size": 2,
+      "members": [
+        {
+          "term": "machine",
+          "frequency": 21,
+          "is_canonical": true
+        },
+        {
+          "term": "machines",
+          "frequency": 2,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "speed",
+      "frequency": 21,
+      "total_frequency": 27,
+      "size": 6,
+      "members": [
+        {
+          "term": "speed",
+          "frequency": 21,
+          "is_canonical": true
+        },
+        {
+          "term": "internet speed",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "battery speed display",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "processor speed",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "speed difference",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "speeds",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "system",
+      "frequency": 21,
+      "total_frequency": 46,
+      "size": 13,
+      "members": [
+        {
+          "term": "system",
+          "frequency": 21,
+          "is_canonical": true
+        },
+        {
+          "term": "operating system",
+          "frequency": 14,
+          "is_canonical": false
+        },
+        {
+          "term": "bang system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "firewire cable system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ios system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "leopard system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "operating systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "operation system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system board",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system clock",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system memory",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ventilation system",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "graphics",
+      "frequency": 20,
+      "total_frequency": 30,
+      "size": 9,
+      "members": [
+        {
+          "term": "graphics",
+          "frequency": 20,
+          "is_canonical": true
+        },
+        {
+          "term": "graphics card",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "ati graphics card",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "beast graphics",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "graphics cards",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "graphics chip",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "graphics editing",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "intel graphics",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "intel graphics chipset",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "warranty",
+      "frequency": 19,
+      "total_frequency": 24,
+      "size": 5,
+      "members": [
+        {
+          "term": "warranty",
+          "frequency": 19,
+          "is_canonical": true
+        },
+        {
+          "term": "year warranty",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "american warranty service",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "warranty company",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "warranty service",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "issue",
+      "frequency": 17,
+      "total_frequency": 31,
+      "size": 6,
+      "members": [
+        {
+          "term": "issue",
+          "frequency": 17,
+          "is_canonical": true
+        },
+        {
+          "term": "issues",
+          "frequency": 10,
+          "is_canonical": false
+        },
+        {
+          "term": "compatibility issues",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hdmi issues",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "heating issues",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "tech issues",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "macbook",
+      "frequency": 17,
+      "total_frequency": 19,
+      "size": 2,
+      "members": [
+        {
+          "term": "macbook",
+          "frequency": 17,
+          "is_canonical": true
+        },
+        {
+          "term": "imac",
+          "frequency": 2,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "memory",
+      "frequency": 17,
+      "total_frequency": 19,
+      "size": 2,
+      "members": [
+        {
+          "term": "memory",
+          "frequency": 17,
+          "is_canonical": true
+        },
+        {
+          "term": "memory stick",
+          "frequency": 2,
+          "is_canonical": false
+        }
+      ]
+    }
+  ],
+  "largest_clusters": [
+    {
+      "canonical": "mac",
+      "frequency": 47,
+      "total_frequency": 116,
+      "size": 35,
+      "members": [
+        {
+          "term": "mac",
+          "frequency": 47,
+          "is_canonical": true
+        },
+        {
+          "term": "macbook pro",
+          "frequency": 19,
+          "is_canonical": false
+        },
+        {
+          "term": "mac os",
+          "frequency": 9,
+          "is_canonical": false
+        },
+        {
+          "term": "mac mini",
+          "frequency": 8,
+          "is_canonical": false
+        },
+        {
+          "term": "mac book",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "mac software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "asus gaming machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "desktop machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "imac mc309ll a",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac buyer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac ecosystem",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac offers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac office",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac osx",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac pro",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac product",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac programs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac snow leopard o s",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac tutorials",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac version",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook book",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook form",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook notebooks",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pro spectrum",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pros",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "machine profile",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "media machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mini mac",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "office mac applications",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "performace increase",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "phone machouse",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "time machine",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "toshiba machines",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows machine",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "laptop",
+      "frequency": 106,
+      "total_frequency": 155,
+      "size": 26,
+      "members": [
+        {
+          "term": "laptop",
+          "frequency": 106,
+          "is_canonical": true
+        },
+        {
+          "term": "laptops",
+          "frequency": 11,
+          "is_canonical": false
+        },
+        {
+          "term": "notebook",
+          "frequency": 11,
+          "is_canonical": false
+        },
+        {
+          "term": "hp laptop",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "pc laptops",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "alienware laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "backpack laptop bag",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "brand laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "end laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gaming laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "great laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "inch laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop customer services",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop price",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptop value",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "laptops phones",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac laptops",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook notebook",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "macbook pro laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "starter laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "toshiba laptop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows laptops",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "windows",
+      "frequency": 40,
+      "total_frequency": 69,
+      "size": 24,
+      "members": [
+        {
+          "term": "windows",
+          "frequency": 40,
+          "is_canonical": true
+        },
+        {
+          "term": "windows starter",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "windows home premium",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows server enterprise",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows system",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "windows update",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "base windows starter",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "microsoft windows",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "times windows loads",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows applications",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows linux user",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows logon",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows media",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows movie maker",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows operating system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows operating systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows problems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows set up",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows updates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows user",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows vista",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp professional",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows xp sp2",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "screen",
+      "frequency": 66,
+      "total_frequency": 95,
+      "size": 22,
+      "members": [
+        {
+          "term": "screen",
+          "frequency": 66,
+          "is_canonical": true
+        },
+        {
+          "term": "screen size",
+          "frequency": 6,
+          "is_canonical": false
+        },
+        {
+          "term": "inch screen",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "lcd screen",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "screens",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "display screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gb ram screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "glass screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ince screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "keys screen display",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "led screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen brightness",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen graphics",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen hinges",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen resolution",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen resolutions",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "screen video resolution",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "stock screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "touch screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "way screen",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows touchscreen functions",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "apple",
+      "frequency": 22,
+      "total_frequency": 48,
+      "size": 21,
+      "members": [
+        {
+          "term": "apple",
+          "frequency": 22,
+          "is_canonical": true
+        },
+        {
+          "term": "apple store",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "apple applications",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple care",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple products",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple systems",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "apple associates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple care plan",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple device",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple display",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple engineers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple name",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple navigation",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple os",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple osx functions",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple powerbooks",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple saving grace",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple support",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple team",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple website",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "document creation apple",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "drive",
+      "frequency": 31,
+      "total_frequency": 56,
+      "size": 18,
+      "members": [
+        {
+          "term": "drive",
+          "frequency": 31,
+          "is_canonical": true
+        },
+        {
+          "term": "cd drive",
+          "frequency": 5,
+          "is_canonical": false
+        },
+        {
+          "term": "disc drive",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "dvd drive",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "cd dvd drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "disk drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drive network lights",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drive space",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "driver updates",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drivers applications dvd",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "drives",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dvd drive firewire port",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gb drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hardware drivers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "lacie drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "lot memory drive space",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ssd drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "stock gb drive",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "computer",
+      "frequency": 133,
+      "total_frequency": 155,
+      "size": 17,
+      "members": [
+        {
+          "term": "computer",
+          "frequency": 133,
+          "is_canonical": true
+        },
+        {
+          "term": "computers",
+          "frequency": 7,
+          "is_canonical": false
+        },
+        {
+          "term": "brand computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer drive",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer gamers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer gaming",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer person",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computer printer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "computers drives",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell computers stars",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "gateway computers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "home computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "mac computers",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "size computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "squaretrade year computer accidental protection warranty",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows computer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "windows computers",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "quality",
+      "frequency": 28,
+      "total_frequency": 45,
+      "size": 15,
+      "members": [
+        {
+          "term": "quality",
+          "frequency": 28,
+          "is_canonical": true
+        },
+        {
+          "term": "build quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "construction quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "product quality",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "amazing quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "apple quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "definition quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "graphics quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "picture quality",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality components",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality engineering design",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality gaming",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality videos",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "quality web cam",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "speaker quality",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "software",
+      "frequency": 27,
+      "total_frequency": 44,
+      "size": 15,
+      "members": [
+        {
+          "term": "software",
+          "frequency": 27,
+          "is_canonical": true
+        },
+        {
+          "term": "antivirus software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "ilife software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "junk software",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "garmin gps software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "grade software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "leftover pc software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "microsoft software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "music software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "printer software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "software options",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "software packages",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "sony sonic stage software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "trial software",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "web programming software",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "internet",
+      "frequency": 8,
+      "total_frequency": 23,
+      "size": 15,
+      "members": [
+        {
+          "term": "internet",
+          "frequency": 8,
+          "is_canonical": true
+        },
+        {
+          "term": "internet connection",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "internet access",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet activity",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet artwork",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet capabilities",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet connectivity",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet explore",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet explorer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet interfaces",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet signals",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet tabs",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet use",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "internet users",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "safari internet browser",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "power",
+      "frequency": 9,
+      "total_frequency": 34,
+      "size": 14,
+      "members": [
+        {
+          "term": "power",
+          "frequency": 9,
+          "is_canonical": true
+        },
+        {
+          "term": "power supply",
+          "frequency": 9,
+          "is_canonical": false
+        },
+        {
+          "term": "power cord",
+          "frequency": 3,
+          "is_canonical": false
+        },
+        {
+          "term": "power adapter",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "processing power",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "ac power port",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power adapter plug",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power brick",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power level settings",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power light",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power off",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power plug",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "power switch",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "powerbook g4",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "pro",
+      "frequency": 4,
+      "total_frequency": 19,
+      "size": 14,
+      "members": [
+        {
+          "term": "pro",
+          "frequency": 4,
+          "is_canonical": true
+        },
+        {
+          "term": "product key",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "virus protection",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "amd semprom",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "color reproduction",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "command prompt",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "core processing unit temperatures",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "final cut pro",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "hp product",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "os improvements",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "processing data",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "product photos",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "word processer",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "word processing",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "system",
+      "frequency": 21,
+      "total_frequency": 46,
+      "size": 13,
+      "members": [
+        {
+          "term": "system",
+          "frequency": 21,
+          "is_canonical": true
+        },
+        {
+          "term": "operating system",
+          "frequency": 14,
+          "is_canonical": false
+        },
+        {
+          "term": "bang system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "firewire cable system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ios system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "leopard system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "operating systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "operation system",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system board",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system clock",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "system memory",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "systems",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ventilation system",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "service",
+      "frequency": 14,
+      "total_frequency": 32,
+      "size": 13,
+      "members": [
+        {
+          "term": "service",
+          "frequency": 14,
+          "is_canonical": true
+        },
+        {
+          "term": "customer service",
+          "frequency": 6,
+          "is_canonical": false
+        },
+        {
+          "term": "service center",
+          "frequency": 2,
+          "is_canonical": false
+        },
+        {
+          "term": "delivery service",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell customer disservice",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "dell customer service",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "lg service center",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "newegg rma service",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "repair service",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "service life",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "service rep",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "services",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "video chat services",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    },
+    {
+      "canonical": "ram",
+      "frequency": 11,
+      "total_frequency": 22,
+      "size": 12,
+      "members": [
+        {
+          "term": "ram",
+          "frequency": 11,
+          "is_canonical": true
+        },
+        {
+          "term": "aluminum frame",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "ht gb ram sata desktop",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "html programming",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "music management program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "norton firewall security program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "parallels type program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "user ram",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "virus program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "vmware program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "word processing program",
+          "frequency": 1,
+          "is_canonical": false
+        },
+        {
+          "term": "word program",
+          "frequency": 1,
+          "is_canonical": false
+        }
+      ]
+    }
+  ],
+  "artifacts": {
+    "lexicon": "data\\aspect_lexicon.json",
+    "processed_train": "data\\processed\\aste_14lap_train.json",
+    "processed_dev": "data\\processed\\aste_14lap_dev.json",
+    "processed_test": "data\\processed\\aste_14lap_test.json"
+  }
+}

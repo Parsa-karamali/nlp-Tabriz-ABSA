@@ -1,0 +1,8 @@
+{
+  "name": "tabriz-nlp-absa",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-18",
+  "vars": {
+    "UPSTREAM_URL": "https://tabriz-nlp-absa.serveousercontent.com"
+  }
+}

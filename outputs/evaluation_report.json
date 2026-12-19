@@ -1,0 +1,246 @@
+{
+  "generated_at_utc": "2026-12-17T13:29:08+00:00",
+  "prompt_context": "SP-ABSA research project — actual executed evaluation results",
+  "evaluation_protocol": {
+    "task": "Aspect–Attribute–Sentiment triplet extraction (ASTE formulation)",
+    "domain": "SemEval-2014 laptop reviews (ASTE-Data-V2-EMNLP2020 release, 14lap)",
+    "dataset_source": "https://github.com/xuuuluuu/SemEval-Triplet-data",
+    "aspect_matching": "partial substring matching in either direction",
+    "attribute_matching": "partial substring matching in either direction (corrected bug)",
+    "sentiment_matching": "exact match",
+    "matching": "one-to-one greedy matching per sentence; micro-averaged counts",
+    "metrics": [
+      "TP",
+      "FP",
+      "FN",
+      "micro precision",
+      "micro recall",
+      "micro F1"
+    ],
+    "offline_lexicon_corpus": "all 14lap splits (train + dev + test), raw corpus-level lexicon",
+    "offline_lexicon_threshold": 0.8
+  },
+  "dataset": {
+    "train": {
+      "file": "C:\\Users\\PARSA\\Desktop\\ABSA\\data\\raw\\train_triplets.txt",
+      "file_name": "train_triplets.txt",
+      "lines_read": 906,
+      "skipped_lines": 0,
+      "skipped_annotations": 0,
+      "sentences": 906,
+      "triplets": 1460,
+      "sentences_with_multiple_triplets": 361,
+      "sentiment_counts": {
+        "positive": 817,
+        "negative": 517,
+        "neutral": 126
+      },
+      "path": "data\\raw\\train_triplets.txt"
+    },
+    "test": {
+      "file": "C:\\Users\\PARSA\\Desktop\\ABSA\\data\\raw\\test_triplets.txt",
+      "file_name": "test_triplets.txt",
+      "lines_read": 328,
+      "skipped_lines": 0,
+      "skipped_annotations": 0,
+      "sentences": 328,
+      "triplets": 543,
+      "sentences_with_multiple_triplets": 144,
+      "sentiment_counts": {
+        "positive": 364,
+        "negative": 116,
+        "neutral": 63
+      },
+      "path": "data\\raw\\test_triplets.txt"
+    },
+    "semeval_2014_xml_compatibility": [
+      {
+        "available": true,
+        "file": "C:\\Users\\PARSA\\Desktop\\ABSA\\data\\raw\\semeval2014\\Laptop_Train_v2.xml",
+        "file_name": "Laptop_Train_v2.xml",
+        "sentence_count": 3045,
+        "aspect_term_count": 2358,
+        "aspect_term_polarities": {
+          "neutral": 460,
+          "positive": 987,
+          "negative": 866,
+          "conflict": 45
+        },
+        "aspect_category_count": 0,
+        "annotation_layers": [
+          "aspectTerms (term, from, to, polarity)"
+        ],
+        "attribute_annotation_present": false,
+        "can_convert_to_triplets": false,
+        "reason": "SemEval-2014 Task 4 annotates aspect terms, aspect-term polarity and (for restaurants) aspect categories, but it does not annotate opinion/attribute spans. Constructing [Aspect, Attribute, Sentiment] triplets would require fabricating the Attribute field, which this project does not do. Triplet evaluation therefore uses the ASTE-Data-V2 SemEval-2014 laptop files, where opinion spans were separately annotated (Fan et al., 2019) and sentiment is aligned to each aspect-opinion pair.",
+        "sample_sentence": {
+          "id": "2339",
+          "text": "I charge it at night and skip taking the cord with me because of the good battery life.",
+          "aspect_terms": [
+            {
+              "term": "cord",
+              "polarity": "neutral",
+              "from": 41,
+              "to": 45
+            },
+            {
+              "term": "battery life",
+              "polarity": "positive",
+              "from": 74,
+              "to": 86
+            }
+          ]
+        }
+      },
+      {
+        "available": true,
+        "file": "C:\\Users\\PARSA\\Desktop\\ABSA\\data\\raw\\semeval2014\\Laptops_Test_Gold.xml",
+        "file_name": "Laptops_Test_Gold.xml",
+        "sentence_count": 800,
+        "aspect_term_count": 654,
+        "aspect_term_polarities": {
+          "positive": 341,
+          "negative": 128,
+          "neutral": 169,
+          "conflict": 16
+        },
+        "aspect_category_count": 0,
+        "annotation_layers": [
+          "aspectTerms (term, from, to, polarity)"
+        ],
+        "attribute_annotation_present": false,
+        "can_convert_to_triplets": false,
+        "reason": "SemEval-2014 Task 4 annotates aspect terms, aspect-term polarity and (for restaurants) aspect categories, but it does not annotate opinion/attribute spans. Constructing [Aspect, Attribute, Sentiment] triplets would require fabricating the Attribute field, which this project does not do. Triplet evaluation therefore uses the ASTE-Data-V2 SemEval-2014 laptop files, where opinion spans were separately annotated (Fan et al., 2019) and sentiment is aligned to each aspect-opinion pair.",
+        "sample_sentence": {
+          "id": "892:1",
+          "text": "Boot time is super fast, around anywhere from 35 seconds to 1 minute.",
+          "aspect_terms": [
+            {
+              "term": "Boot time",
+              "polarity": "positive",
+              "from": 0,
+              "to": 9
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "lexicon": {
+    "canonical_aspects": 848,
+    "lexicon_terms": 1556,
+    "corpus_sentences": 1453,
+    "path": "data\\aspect_lexicon.json"
+  },
+  "results": {
+    "train": {
+      "SP-ABSA": {
+        "model_name": "SP-ABSA",
+        "tp": 296,
+        "fp": 767,
+        "fn": 1160,
+        "precision": 0.27845719661335844,
+        "recall": 0.2032967032967033,
+        "f1": 0.2350138944025407,
+        "f1_score": 0.2350138944025407,
+        "micro_precision": 0.27845719661335844,
+        "micro_recall": 0.2032967032967033,
+        "micro_f1": 0.2350138944025407,
+        "num_sentences": 906,
+        "gold_triplets": 1456,
+        "predicted_triplets": 1063,
+        "sentences_with_predictions": 633,
+        "sentences_with_tp": 242,
+        "evaluation_seconds": 9.603,
+        "matching_criterion": "partial substring matching for aspect and attribute; exact match for sentiment; one-to-one"
+      },
+      "Dep-Rule Baseline": {
+        "model_name": "Dep-Rule Baseline",
+        "tp": 286,
+        "fp": 870,
+        "fn": 1170,
+        "precision": 0.24740484429065743,
+        "recall": 0.19642857142857142,
+        "f1": 0.21898928024502295,
+        "f1_score": 0.21898928024502295,
+        "micro_precision": 0.24740484429065743,
+        "micro_recall": 0.19642857142857142,
+        "micro_f1": 0.21898928024502295,
+        "num_sentences": 906,
+        "gold_triplets": 1456,
+        "predicted_triplets": 1156,
+        "sentences_with_predictions": 690,
+        "sentences_with_tp": 240,
+        "evaluation_seconds": 9.143,
+        "matching_criterion": "partial substring matching for aspect and attribute; exact match for sentiment; one-to-one"
+      }
+    },
+    "test": {
+      "SP-ABSA": {
+        "model_name": "SP-ABSA",
+        "tp": 116,
+        "fp": 217,
+        "fn": 425,
+        "precision": 0.3483483483483483,
+        "recall": 0.2144177449168207,
+        "f1": 0.26544622425629294,
+        "f1_score": 0.26544622425629294,
+        "micro_precision": 0.3483483483483483,
+        "micro_recall": 0.2144177449168207,
+        "micro_f1": 0.26544622425629294,
+        "num_sentences": 328,
+        "gold_triplets": 541,
+        "predicted_triplets": 333,
+        "sentences_with_predictions": 217,
+        "sentences_with_tp": 96,
+        "evaluation_seconds": 3.205,
+        "matching_criterion": "partial substring matching for aspect and attribute; exact match for sentiment; one-to-one"
+      },
+      "Dep-Rule Baseline": {
+        "model_name": "Dep-Rule Baseline",
+        "tp": 122,
+        "fp": 260,
+        "fn": 419,
+        "precision": 0.3193717277486911,
+        "recall": 0.2255083179297597,
+        "f1": 0.2643553629469122,
+        "f1_score": 0.2643553629469122,
+        "micro_precision": 0.3193717277486911,
+        "micro_recall": 0.2255083179297597,
+        "micro_f1": 0.2643553629469122,
+        "num_sentences": 328,
+        "gold_triplets": 541,
+        "predicted_triplets": 382,
+        "sentences_with_predictions": 237,
+        "sentences_with_tp": 103,
+        "evaluation_seconds": 3.155,
+        "matching_criterion": "partial substring matching for aspect and attribute; exact match for sentiment; one-to-one"
+      }
+    }
+  },
+  "paper_reported_reference_NOT_THIS_RUN": {
+    "note": "Values reported in Table III of Mansilla et al. (ICDMW 2025) for context only. They are NOT produced by this run and are not used as experimental results.",
+    "SP-ABSA (reported in paper)": {
+      "tp": 323,
+      "fp": 505,
+      "fn": 1133,
+      "precision": 0.39,
+      "recall": 0.222,
+      "f1": 0.283
+    },
+    "Dep-Rule Baseline (reported in paper)": {
+      "tp": 212,
+      "fp": 1076,
+      "fn": 1244,
+      "precision": 0.196,
+      "recall": 0.173,
+      "f1": 0.184
+    }
+  },
+  "notes": [
+    "The official repository did not contain train_triplets.txt; the dataset was obtained from the ASTE-Data-V2 source it references.",
+    "Reported metrics are newly executed results for this implementation and are not copied from the paper.",
+    "SemEval-2014 XML annotations lack opinion/attribute spans, so triplet evaluation uses the ASTE triplet release derived from SemEval-2014 laptop data.",
+    "Stock NLTK VADER (v3.10.4 lexicon) does not assign polarity to some domain verbs/adverbs (e.g. 'drains', 'quickly'); the paper's illustrative Example 3 is therefore neutral under the specified VADER procedure, whereas a VADER-negative verb such as 'kills' yields negative."
+  ]
+}

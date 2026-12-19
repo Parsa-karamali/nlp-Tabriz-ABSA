@@ -1,0 +1,997 @@
+[
+  {
+    "id": "T001",
+    "category": "Noun-Verb-Adjective",
+    "sentence": "The screen is bright.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T002",
+    "category": "Noun-Verb-Adjective",
+    "sentence": "The keyboard is terrible.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T003",
+    "category": "Noun-Verb-Adjective · compound aspect",
+    "sentence": "The battery life is excellent.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "excellent",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T004",
+    "category": "Noun-Verb-Adjective · neutral",
+    "sentence": "The laptop is expensive.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "expensive",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T005",
+    "category": "Noun-Verb-Adjective · neutral",
+    "sentence": "The screen is rectangular.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "rectangular",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T006",
+    "category": "Noun-Verb-Adjective",
+    "sentence": "The webcam is blurry.",
+    "expected": [
+      {
+        "aspect": "webcam",
+        "attribute": "blurry",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T007",
+    "category": "Noun-Verb-Adjective",
+    "sentence": "Windows is frustrating.",
+    "expected": [
+      {
+        "aspect": "windows",
+        "attribute": "frustrating",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T008",
+    "category": "Noun-Verb-Adjective",
+    "sentence": "The trackpad is responsive.",
+    "expected": [
+      {
+        "aspect": "trackpad",
+        "attribute": "responsive",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T009",
+    "category": "Negation",
+    "sentence": "The screen is not bright.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T010",
+    "category": "Negation",
+    "sentence": "The keyboard is not comfortable.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "comfortable",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T011",
+    "category": "Negation · compound aspect",
+    "sentence": "The battery life is not good.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "good",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T012",
+    "category": "Negation · Verb-Adjective-Noun",
+    "sentence": "It is not a good keyboard.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "good",
+        "sentiment": "negative",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T013",
+    "category": "Negation · double-negative-like reversal",
+    "sentence": "The keyboard isn't bad.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "bad",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T014",
+    "category": "Negation · reversal to positive",
+    "sentence": "The screen is not bad.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bad",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T015",
+    "category": "Negation · neutral",
+    "sentence": "The screen is not sharp.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "sharp",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T016",
+    "category": "Negation · neutral",
+    "sentence": "The software is never reliable.",
+    "expected": [
+      {
+        "aspect": "software",
+        "attribute": "reliable",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T017",
+    "category": "Negation · multi-aspect (paper Example 1)",
+    "sentence": "The keyboard is not comfortable and the trackpad isn't responsive.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "comfortable",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      },
+      {
+        "aspect": "trackpad",
+        "attribute": "responsive",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T018",
+    "category": "Negation · multi-aspect",
+    "sentence": "The display is not bright and the speakers are not loud.",
+    "expected": [
+      {
+        "aspect": "display",
+        "attribute": "bright",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      },
+      {
+        "aspect": "speakers",
+        "attribute": "loud",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T019",
+    "category": "Negation · multi-attribute / conjoined",
+    "sentence": "The keyboard is good but not great.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "good",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "great",
+        "sentiment": "negative",
+        "pattern": "Conjoined Attributes",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T020",
+    "category": "Negation · conjoined · neutral-lexicon attribute",
+    "sentence": "The screen is not bright and not sharp.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": true
+      },
+      {
+        "aspect": "screen",
+        "attribute": "sharp",
+        "sentiment": "negative",
+        "pattern": "Conjoined Attributes",
+        "negated": true
+      }
+    ]
+  },
+  {
+    "id": "T021",
+    "category": "Verb-Adjective-Noun (paper Table I example)",
+    "sentence": "It has a beautiful keyboard.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "beautiful",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T022",
+    "category": "Verb-Adjective-Noun",
+    "sentence": "It has a gorgeous screen.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "gorgeous",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T023",
+    "category": "Verb-Adjective-Noun",
+    "sentence": "It has a terrible fan.",
+    "expected": [
+      {
+        "aspect": "fan",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T024",
+    "category": "Verb-Adjective-Noun · pronoun standardisation",
+    "sentence": "It is a great laptop.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T025",
+    "category": "Verb-Adjective-Noun · shared adjective on conjoined nouns",
+    "sentence": "It has a beautiful screen and keyboard.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "beautiful",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "beautiful",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T026",
+    "category": "Verb-Adjective-Noun · conjoined nouns with distinct adjectives",
+    "sentence": "The laptop has a great screen and a poor keyboard.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "poor",
+        "sentiment": "negative",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T027",
+    "category": "Verb-Adjective-Noun · multi-aspect",
+    "sentence": "The laptop features a bright screen and a comfortable keyboard.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "comfortable",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T028",
+    "category": "Verb-Adjective-Noun · compound aspect",
+    "sentence": "It has a poor battery life.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "poor",
+        "sentiment": "negative",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T029",
+    "category": "Verb-Adjective-Noun",
+    "sentence": "This laptop has a nice keyboard.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "nice",
+        "sentiment": "positive",
+        "pattern": "Verb-Adjective-Noun",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T030",
+    "category": "Noun-Verb-Adverb (paper Table I example)",
+    "sentence": "The software works flawlessly.",
+    "expected": [
+      {
+        "aspect": "software",
+        "attribute": "flawlessly",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adverb",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T031",
+    "category": "Noun-Verb-Adverb",
+    "sentence": "The laptop performs well.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "well",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adverb",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T032",
+    "category": "Noun-Verb-Adverb · alias resolution · neutral",
+    "sentence": "The battery drains quickly.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "quickly",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adverb",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T033",
+    "category": "Noun-Verb-Adverb · neutral",
+    "sentence": "The laptop runs quietly.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "quietly",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adverb",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T034",
+    "category": "Noun-Verb-Adverb · neutral",
+    "sentence": "The touchpad responds poorly.",
+    "expected": [
+      {
+        "aspect": "touchpad",
+        "attribute": "poorly",
+        "sentiment": "neutral",
+        "pattern": "Noun-Verb-Adverb",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T035",
+    "category": "Verbless Fragment",
+    "sentence": "Great screen.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T036",
+    "category": "Verbless Fragment",
+    "sentence": "Terrible keyboard.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T037",
+    "category": "Verbless Fragment · neutral",
+    "sentence": "Fast laptop.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "fast",
+        "sentiment": "neutral",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T038",
+    "category": "Verbless Fragment · multi-attribute",
+    "sentence": "A bright, clear display.",
+    "expected": [
+      {
+        "aspect": "display",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      },
+      {
+        "aspect": "display",
+        "attribute": "clear",
+        "sentiment": "positive",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T039",
+    "category": "Verbless Fragment · multi-aspect",
+    "sentence": "Excellent screen and terrible keyboard.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "excellent",
+        "sentiment": "positive",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T040",
+    "category": "Conjoined Attributes (paper Table I example)",
+    "sentence": "The screen is bright and clear.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "screen",
+        "attribute": "clear",
+        "sentiment": "positive",
+        "pattern": "Conjoined Attributes",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T041",
+    "category": "Conjoined Attributes · multi-attribute",
+    "sentence": "The keyboard is comfortable but noisy.",
+    "expected": [
+      {
+        "aspect": "keyboard",
+        "attribute": "comfortable",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "noisy",
+        "sentiment": "negative",
+        "pattern": "Conjoined Attributes",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T042",
+    "category": "Conjoined Attributes · verbless noun phrase",
+    "sentence": "A bright and clear screen.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Verbless Fragment",
+        "negated": false
+      },
+      {
+        "aspect": "screen",
+        "attribute": "clear",
+        "sentiment": "positive",
+        "pattern": "Conjoined Attributes",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T043",
+    "category": "Conjoined Attributes · multi-attribute",
+    "sentence": "The trackpad is responsive and accurate.",
+    "expected": [
+      {
+        "aspect": "trackpad",
+        "attribute": "responsive",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "trackpad",
+        "attribute": "accurate",
+        "sentiment": "positive",
+        "pattern": "Conjoined Attributes",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T044",
+    "category": "Conjoined Attributes · multi-attribute",
+    "sentence": "The screen is gorgeous and bright.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "gorgeous",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Conjoined Attributes",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T045",
+    "category": "Verb-Object Relation (paper Table I example) · neutral",
+    "sentence": "The update drains the battery.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "drains",
+        "sentiment": "neutral",
+        "pattern": "Verb-Object Relation",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T046",
+    "category": "Verb-Object Relation",
+    "sentence": "The update kills the battery.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "kills",
+        "sentiment": "negative",
+        "pattern": "Verb-Object Relation",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T047",
+    "category": "Verb-Object Relation (paper Example 3) · adverb · neutral",
+    "sentence": "The new update drains the battery life too quickly.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "quickly",
+        "sentiment": "neutral",
+        "pattern": "Verb-Object Relation",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T048",
+    "category": "Verb-Object Relation · adverb",
+    "sentence": "The update kills the battery too quickly.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "quickly",
+        "sentiment": "negative",
+        "pattern": "Verb-Object Relation",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T049",
+    "category": "Verb-Object Relation · verb-as-attribute",
+    "sentence": "I love this laptop!",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "love",
+        "sentiment": "positive",
+        "pattern": "Verb-Object Relation",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T050",
+    "category": "Multi-aspect",
+    "sentence": "The screen is bright, but the keyboard is terrible.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T051",
+    "category": "Multi-aspect",
+    "sentence": "The battery life is good but the fan is noisy.",
+    "expected": [
+      {
+        "aspect": "battery life",
+        "attribute": "good",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "fan",
+        "attribute": "noisy",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T052",
+    "category": "Multi-aspect · three aspect clauses",
+    "sentence": "The software is bad, the screen is dim, and the fan is loud.",
+    "expected": [
+      {
+        "aspect": "software",
+        "attribute": "bad",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "screen",
+        "attribute": "dim",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "fan",
+        "attribute": "loud",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T053",
+    "category": "Multi-aspect · conjoined subjects",
+    "sentence": "The screen and keyboard are great.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T054",
+    "category": "Multi-aspect · discourse adverb must not be an attribute",
+    "sentence": "The price is high; however, the performance is excellent.",
+    "expected": [
+      {
+        "aspect": "price",
+        "attribute": "high",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "performance",
+        "attribute": "excellent",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T055",
+    "category": "Multi-sentence input",
+    "sentence": "The screen is bright. The keyboard is terrible.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "keyboard",
+        "attribute": "terrible",
+        "sentiment": "negative",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T056",
+    "category": "Multi-aspect",
+    "sentence": "The laptop is great and the price is reasonable.",
+    "expected": [
+      {
+        "aspect": "laptop",
+        "attribute": "great",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "price",
+        "attribute": "reasonable",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T057",
+    "category": "Multi-aspect · compound aspect",
+    "sentence": "The screen is bright, and the battery life is excellent.",
+    "expected": [
+      {
+        "aspect": "screen",
+        "attribute": "bright",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      },
+      {
+        "aspect": "battery life",
+        "attribute": "excellent",
+        "sentiment": "positive",
+        "pattern": "Noun-Verb-Adjective",
+        "negated": false
+      }
+    ]
+  },
+  {
+    "id": "T058",
+    "category": "Empty / impossible case",
+    "sentence": "The weather is nice today.",
+    "expected": []
+  },
+  {
+    "id": "T059",
+    "category": "Empty / impossible case · out-of-lexicon alias",
+    "sentence": "The battery is in the box.",
+    "expected": []
+  },
+  {
+    "id": "T060",
+    "category": "Empty / impossible case · out-of-domain aspect",
+    "sentence": "The chair is comfortable.",
+    "expected": []
+  },
+  {
+    "id": "T061",
+    "category": "Empty / impossible case · no opinion attribute",
+    "sentence": "The keyboard works.",
+    "expected": []
+  },
+  {
+    "id": "T062",
+    "category": "Empty / impossible case · no opinion attribute",
+    "sentence": "The screen is on the desk.",
+    "expected": []
+  },
+  {
+    "id": "T063",
+    "category": "Empty / impossible case · empty input",
+    "sentence": "",
+    "expected": []
+  }
+]
