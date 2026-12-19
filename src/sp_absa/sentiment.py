@@ -9,7 +9,9 @@ used for the final polarity label.
 from __future__ import annotations
 
 import logging
+import shutil
 from functools import lru_cache
+from pathlib import Path
 from typing import Any, Dict, Optional, Tuple
 
 from config import (
@@ -29,27 +31,44 @@ SUBJECT_DEPS = {"nsubj", "nsubjpass"}
 
 
 def ensure_vader_resources() -> None:
-    """Make the VADER lexicon available inside the project data directory."""
+    """Make the VADER lexicon available to NLTK in a private data directory.
+
+    NLTK 3.10+ refuses to read data from a directory owned by or writable by
+    another account. On hosted platforms the repository checkout is mounted
+    from another owner, so the bundled ``data/nltk_data`` copy cannot be read
+    directly. Copy the lexicon into a private per-user cache directory first
+    (or download it there when no bundled copy exists).
+    """
     import nltk
 
-    nltk_dir = NLTK_DATA_DIR
-    nltk_dir.mkdir(parents=True, exist_ok=True)
-    if str(nltk_dir) not in nltk.data.path:
-        nltk.data.path.insert(0, str(nltk_dir))
+    bundled_dir = NLTK_DATA_DIR
+    private_dir = Path.home() / ".cache" / "sp_absa" / "nltk_data"
+    private_dir.mkdir(parents=True, exist_ok=True)
     try:
-        nltk.data.find("sentiment/vader_lexicon.zip", paths=[str(nltk_dir)])
+        private_dir.chmod(0o700)
+    except OSError:  # pragma: no cover - best effort on platforms without POSIX modes
+        pass
+    if str(private_dir) not in nltk.data.path:
+        nltk.data.path.insert(0, str(private_dir))
+    try:
+        nltk.data.find("sentiment/vader_lexicon.zip", paths=[str(private_dir)])
+        return
     except LookupError:
-        # Fall back to another configured path before downloading.
-        try:
-            nltk.data.find("sentiment/vader_lexicon.zip")
-        except LookupError:
-            logger.info("Downloading NLTK VADER lexicon into %s", nltk_dir)
-            ok = nltk.download("vader_lexicon", download_dir=str(nltk_dir), quiet=True)
-            if not ok:
-                raise RuntimeError(
-                    "Could not download the NLTK VADER lexicon. Connect to the "
-                    "internet once or copy vader_lexicon.zip into data/nltk_data."
-                )
+        pass
+    bundled_zip = bundled_dir / "sentiment" / "vader_lexicon.zip"
+    if bundled_zip.is_file():
+        target_zip = private_dir / "sentiment" / "vader_lexicon.zip"
+        target_zip.parent.mkdir(parents=True, exist_ok=True)
+        if not target_zip.is_file():
+            shutil.copyfile(bundled_zip, target_zip)
+        return
+    logger.info("Downloading NLTK VADER lexicon into %s", private_dir)
+    ok = nltk.download("vader_lexicon", download_dir=str(private_dir), quiet=True)
+    if not ok:
+        raise RuntimeError(
+            "Could not download the NLTK VADER lexicon. Connect to the "
+            "internet once or copy vader_lexicon.zip into data/nltk_data."
+        )
 
 
 @lru_cache(maxsize=1)
