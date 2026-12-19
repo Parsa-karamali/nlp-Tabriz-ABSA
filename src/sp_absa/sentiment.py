@@ -44,10 +44,33 @@ def ensure_vader_resources() -> None:
     bundled_dir = NLTK_DATA_DIR
     private_dir = Path.home() / ".cache" / "sp_absa" / "nltk_data"
     private_dir.mkdir(parents=True, exist_ok=True)
-    try:
-        private_dir.chmod(0o700)
-    except OSError:  # pragma: no cover - best effort on platforms without POSIX modes
-        pass
+    target_dir = private_dir / "sentiment"
+    target_zip = target_dir / "vader_lexicon.zip"
+
+    def _make_private() -> None:
+        # Hosted runtimes may use a permissive umask (e.g. 000); NLTK 3.10+
+        # refuses any group/world-writable directory below the data root.
+        for path, mode in (
+            (private_dir, 0o700),
+            (target_dir, 0o700),
+        ):
+            if path.is_dir():
+                try:
+                    path.chmod(mode)
+                except OSError:  # pragma: no cover - non-POSIX platforms
+                    pass
+        if target_zip.is_file():
+            try:
+                target_zip.chmod(0o600)
+            except OSError:  # pragma: no cover
+                pass
+
+    if not target_zip.is_file():
+        bundled_zip = bundled_dir / "sentiment" / "vader_lexicon.zip"
+        if bundled_zip.is_file():
+            target_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(bundled_zip, target_zip)
+    _make_private()
     if str(private_dir) not in nltk.data.path:
         nltk.data.path.insert(0, str(private_dir))
     try:
@@ -55,13 +78,6 @@ def ensure_vader_resources() -> None:
         return
     except LookupError:
         pass
-    bundled_zip = bundled_dir / "sentiment" / "vader_lexicon.zip"
-    if bundled_zip.is_file():
-        target_zip = private_dir / "sentiment" / "vader_lexicon.zip"
-        target_zip.parent.mkdir(parents=True, exist_ok=True)
-        if not target_zip.is_file():
-            shutil.copyfile(bundled_zip, target_zip)
-        return
     logger.info("Downloading NLTK VADER lexicon into %s", private_dir)
     ok = nltk.download("vader_lexicon", download_dir=str(private_dir), quiet=True)
     if not ok:
@@ -69,6 +85,7 @@ def ensure_vader_resources() -> None:
             "Could not download the NLTK VADER lexicon. Connect to the "
             "internet once or copy vader_lexicon.zip into data/nltk_data."
         )
+    _make_private()
 
 
 @lru_cache(maxsize=1)
