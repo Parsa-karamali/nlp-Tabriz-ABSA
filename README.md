@@ -6,7 +6,7 @@ A complete, reproducible research implementation of:
 
 The project implements the two-stage **Syntactic Pattern Aspect-Based Sentiment Analysis (SP-ABSA)** framework on laptop reviews (ASTE 14lap), validates it with a 63-sentence curated suite and 110 pytest tests, and delivers it through a dark-aurora **Streamlit** dashboard with a live public URL.
 
-**Public dashboard:** <https://tabriz-nlp-absa.parsa-karamali1400.workers.dev>
+**Public dashboard:** <https://nlp-tabriz-absa.streamlit.app>
 
 **Designed By : Parsa Karamali , Zahra Ghasemi , Sara Abbassi Raheli**
 
@@ -30,7 +30,7 @@ The project implements the two-stage **Syntactic Pattern Aspect-Based Sentiment 
 | `scripts/ui_smoke_test.py` | 43-check Playwright browser end-to-end test (Text Analysis + Batch Analysis) |
 | `tests/` | 110 pytest tests |
 | `outputs/` | Executed reports, figures and UI smoke screenshots |
-| `deploy/worker/` | Cloudflare Worker reverse-proxy source and Wrangler config for the public URL |
+| `deploy/worker/` | Legacy Cloudflare Worker reverse-proxy (laptop + Serveo tunnel); primary hosting is Streamlit Community Cloud (§7) |
 | `requirements.txt`, `run_app.bat` | Pinned Python dependencies and Windows one-click launcher |
 
 `official_repo/` contains the paper-replica reference repository used only as a specification reference. The official repository did not include `train_triplets.txt`, so the data was obtained from the ASTE-Data-V2 source it references.
@@ -117,10 +117,10 @@ Run all commands from the project root with `.\.venv\Scripts\python.exe -X utf8`
 # Browser E2E against local Streamlit (auto-starts a temporary server if needed)
 .\.venv\Scripts\python.exe -X utf8 scripts\ui_smoke_test.py
 
-# Browser E2E against the public URL (requires laptop + tunnel + Worker online)
+# Browser E2E against the public Streamlit Community Cloud app (always-on)
 .\.venv\Scripts\python.exe -X utf8 scripts\ui_smoke_test.py `
-  --url https://tabriz-nlp-absa.parsa-karamali1400.workers.dev `
-  --report outputs\ui_smoke_report_public.json
+  --url "https://nlp-tabriz-absa.streamlit.app/~/+/" `
+  --report outputs\ui_smoke_report_streamlit_cloud.json
 ```
 
 ### Research engine summary
@@ -176,52 +176,35 @@ Notebook sections cover: 1 Introduction · 2 Paper summary · 3 Architecture · 
 
 ---
 
-## 7. Public deployment
+## 7. Public deployment (always-on, free)
 
-**URL:** <https://tabriz-nlp-absa.parsa-karamali1400.workers.dev>
+**URL:** <https://nlp-tabriz-absa.streamlit.app>
 
-The hostname contains all three requested tokens — **Tabriz**, **NLP** and **ABSA** — as a Cloudflare Workers subdomain (`tabriz-nlp-absa.parsa-karamali1400.workers.dev`). It is not a purchased apex/`.com` domain: the user's Cloudflare account had **no zones/domains**, and registering a custom domain needs a paid zone and account/billing action. A Workers subdomain is the available Cloudflare-hosted option.
+The dashboard is hosted on **Streamlit Community Cloud** (free) from the GitHub repository <https://github.com/Parsa-karamali/nlp-Tabriz-ABSA>. It runs on Streamlit's servers, so the public URL no longer depends on the project laptop being powered on or connected.
 
 ### Architecture
 
 ```
 Visitor browser
-   │  HTTPS + WebSocket (wss://…/_stcore/stream)
+   │  HTTPS + WebSocket
    ▼
-Cloudflare Worker  "tabriz-nlp-absa"
-(https://tabriz-nlp-absa.parsa-karamali1400.workers.dev)
-   │  reverse proxy, HTTP + WebSocket, Origin/header rewriting, retries
+nlp-tabriz-absa.streamlit.app   (Streamlit Community Cloud — free tier)
+   │  GitHub-backed deploy: Parsa-karamali/nlp-Tabriz-ABSA, branch main, app/app.py
    ▼
-Serveo reserved SSH tunnel  "tabriz-nlp-absa.serveousercontent.com"
-   │  outbound SSH reverse forward to localhost:8501
-   ▼
-Streamlit dashboard  (streamlit run app/app.py)  on this laptop
+Python 3.11 runtime: Streamlit 1.68.0 + pinned requirements.txt
+   │  spaCy en_core_web_lg, NLTK VADER (private per-user cache), lexicon & reports from repo
 ```
 
-- The Worker source is `deploy/worker/src/index.js`; `UPSTREAM_URL` lives in `deploy/worker/wrangler.jsonc`.
-- The Worker rewrites `User-Agent` to a non-browser value upstream (skipping Serveo's free-tier browser warning page), rewrites `Origin` for the WebSocket upgrade, strips browser fetch metadata, forwards bodies/methods and retries transient upstream 502/503/504 responses once/twice.
-- Cloudflare Tunnel (`cloudflared`) does **not** work on this network: outbound QUIC and TCP to `region*.v2.argotunnel.com:7844` are blocked, so a Serveo SSH tunnel is used instead.
-- A Playwright load of the public URL occasionally saw transient `ERR_HTTP2_PROTOCOL_ERROR` asset failures on this network; the E2E browser is therefore launched with `--disable-quic`, and a final public smoke run passed 43/43 with no console errors. Headless automated checks passed; real-browser behaviour through the free tunnel may still vary with network conditions.
+- `requirements.txt` and `runtime.txt` (`python-3.11`) at the repository root drive the Cloud build; the main module path is `app/app.py`.
+- `data/nltk_data/sentiment/vader_lexicon.zip` is bundled in the repo. `src/sp_absa/sentiment.py` copies it into a private per-user cache directory (`~/.cache/sp_absa/nltk_data`) because NLTK 3.10+ refuses data directories owned by another account (or with group/world write bits) on hosted mounts.
+- Every push to `main` on GitHub redeploys the app automatically.
 
-### Availability and restarting the public URL
+### Availability and notes
 
-**The public URL stays online only while all three pieces keep running on this laptop:** the Streamlit server on port 8501, the Serveo SSH tunnel, and the Cloudflare Worker (hosted by Cloudflare; the local Wrangler process is not needed for serving). Serveo is a free tunnel with session/time limits and a browser-warning page bypassed by the Worker; if the URL stops responding, restart the local pieces:
-
-```powershell
-# 1) Start Streamlit on port 8501 (from the project root)
-$st = Start-Process ".\.venv\Scripts\python.exe" -ArgumentList '-X','utf8','-m','streamlit','run','app\app.py','--server.port','8501','--server.headless','true' -WorkingDirectory (Get-Location) -RedirectStandardOutput "$env:TEMP\spabsa_streamlit.out" -RedirectStandardError "$env:TEMP\spabsa_streamlit.err" -PassThru -WindowStyle Hidden
-$st.Id | Set-Content "$env:TEMP\spabsa_streamlit.pid"
-Start-Sleep -Seconds 7
-(Invoke-WebRequest -UseBasicParsing http://localhost:8501/_stcore/health).Content   # -> ok
-
-# 2) Start the Serveo reserved-subdomain tunnel (keep ssh.exe running)
-$ssh = Start-Process "ssh.exe" -ArgumentList '-i deploy/serveo_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=no -o UserKnownHostsFile=deploy/known_hosts -o ServerAliveInterval=30 -o ServerAliveCountMax=3 -o ExitOnForwardFailure=yes -R tabriz-nlp-absa.serveousercontent.com:80:localhost:8501 serveo.net' -WorkingDirectory (Get-Location) -RedirectStandardOutput "deploy\serveo.out.log" -RedirectStandardError "deploy\serveo.err.log" -PassThru -WindowStyle Hidden
-$ssh.Id | Set-Content "deploy\serveo.pid"
-Start-Sleep -Seconds 8
-(Invoke-WebRequest -UseBasicParsing https://tabriz-nlp-absa.parsa-karamali1400.workers.dev/_stcore/health -TimeoutSec 25).Content   # -> ok
-```
-
-See `deploy/README.md` for Worker redeployment, credential notes and troubleshooting. `deploy/serveo_key` is a local private SSH key and must not be published. Cloudflare Wrangler login state and the Serveo account session are likewise local credentials and are not part of the project deliverables.
+- Free Community Cloud apps sleep after 12 hours without traffic. Opening the URL shows a wake prompt (“Yes, get this app back up!”); one click wakes the app in a few seconds, and any visitor can wake it.
+- Resource limits (approximate): 690 MB–2.7 GB RAM and up to 2 CPU cores — enough for `en_core_web_lg`, which loads on first analysis.
+- Verified with the browser E2E suite against the public app: **43/43 checks passed, 0 console errors** (`outputs/ui_smoke_report_streamlit_cloud.json`). Streamlit Cloud wraps the app in an outer shell, so the raw app frame at <https://nlp-tabriz-absa.streamlit.app/~/+/> is what the automated smoke test targets.
+- The earlier Cloudflare Worker + Serveo tunnel setup under `deploy/` worked only while the laptop, Streamlit process and tunnel were all running; it is retained for reference as a legacy fallback and is no longer the primary deployment. `deploy/serveo_key` is a local private SSH key and must not be published.
 
 ---
 
@@ -234,8 +217,8 @@ See `deploy/README.md` for Worker redeployment, credential notes and troubleshoo
 5. **Permissive partial matching:** substring aspect/attribute matching and duplicate collapsing are fixed by the project protocol and are not directly comparable to leaderboard numbers from other scripts.
 6. **Domain/data scope:** English laptop reviews only (ASTE 14lap). SemEval-2014 XML files lack attribute annotations and are provenance only. Results do not automatically transfer to other domains or languages.
 7. **Analytics are descriptive:** the Aspect Priority Matrix and Insight Graphs summarise live test-split extractions (333 triplets across 157 aspects) and are triage aids, not causal evidence.
-8. **Public hosting dependency:** free Serveo reserved tunnel + Worker proxy; no custom zone/domain; public availability depends on this laptop, the Streamlit process and the SSH tunnel staying alive. See §7.
-9. **Headless vs. real browser:** automated public E2E passed with Chrome launched `--disable-quic`; occasional HTTP/2 asset errors were observed on this network without that flag.
+8. **Public hosting dependency:** free Streamlit Community Cloud; no custom domain and no payment. Apps sleep after 12 hours without traffic and need one click on the wake prompt; see §7.
+9. **Headless vs. real browser:** automated public E2E runs headless Chrome with `--disable-quic`; occasional HTTP/2 asset errors were observed on this network without that flag.
 
 ---
 

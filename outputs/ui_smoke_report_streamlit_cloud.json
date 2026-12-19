@@ -1,0 +1,342 @@
+{
+  "generated_at_utc": "2026-12-19T16:36:39+00:00",
+  "url": "https://nlp-tabriz-absa.streamlit.app/~/+/",
+  "browser": "Chromium (Playwright) C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "viewport": "1440x1000",
+  "elapsed_seconds": 50.51,
+  "total_checks": 43,
+  "passed": 43,
+  "failed": 0,
+  "ok": true,
+  "console_errors": [],
+  "screenshots": [
+    "outputs/screenshots/e2e_01_first_load.png",
+    "outputs/screenshots/e2e_02_text_analysis.png",
+    "outputs/screenshots/e2e_03_batch_template.png",
+    "outputs/screenshots/e2e_04_batch_csv.png",
+    "outputs/screenshots/e2e_05_batch_txt.png",
+    "outputs/screenshots/e2e_06_batch_cleared.png"
+  ],
+  "evidence": {
+    "nav_options": [
+      "Text Analysis",
+      "Batch Analysis"
+    ],
+    "sidebar_text": "SA\nSP-ABSA\nINTERPRETABLE ABSA\nDesigned By : Parsa Karamali , Zahra Ghasemi , Sara Abbassi Raheli\nNAVIGATE\n\nText Analysis\n\nBatch Analysis",
+    "credit_style": {
+      "found": true,
+      "text": "Designed By : Parsa Karamali , Zahra Ghasemi , Sara Abbassi Raheli",
+      "weight": 800,
+      "family": "\"Space Grotesk\", sans-serif",
+      "color": "rgb(248, 250, 252)"
+    },
+    "landing_hero": "Text Analysis",
+    "text_metrics": {
+      "Triplets": "2",
+      "Aspects": "2",
+      "Dominant sentiment": "Negative",
+      "Context fallbacks": "0"
+    },
+    "text_download": {
+      "csv_rows": 2,
+      "json_triplets": 2
+    },
+    "batch_template_metrics": {
+      "Sentences processed": "14",
+      "Triplets extracted": "14",
+      "Sentence coverage": "100%",
+      "Elapsed": "0.14s"
+    },
+    "chart_titles": [
+      "Pattern coverage",
+      "Sentiment mix",
+      "",
+      ""
+    ],
+    "template_batch": {
+      "triplets": 14,
+      "sentences": 14,
+      "patterns": {
+        "Noun-Verb-Adjective": 13,
+        "Verb-Adjective-Noun": 1
+      },
+      "sentiments": {
+        "positive": 5,
+        "negative": 7,
+        "neutral": 2
+      }
+    },
+    "batch_csv_metrics": {
+      "Sentences processed": "5",
+      "Triplets extracted": "9",
+      "Sentence coverage": "100%",
+      "Elapsed": "0.05s"
+    },
+    "batch_txt_metrics": {
+      "Sentences processed": "3",
+      "Triplets extracted": "7",
+      "Sentence coverage": "100%",
+      "Elapsed": "0.04s"
+    }
+  },
+  "checks": [
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Navigation pane exposes only Text Analysis and Batch Analysis",
+      "ok": true,
+      "detail": "['Text Analysis', 'Batch Analysis']"
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Designer credit is present in the sidebar",
+      "ok": true,
+      "detail": "SA | SP-ABSA | INTERPRETABLE ABSA | Designed By : Parsa Karamali , Zahra Ghasemi , Sara Abbassi Raheli | NAVIGATE |  | Text Analysis |  | Batch Analysis"
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Designer credit is styled bold (font-weight >= 700)",
+      "ok": true,
+      "detail": "{'found': True, 'text': 'Designed By : Parsa Karamali , Zahra Ghasemi , Sara Abbassi Raheli', 'weight': 800, 'family': '\"Space Grotesk\", sans-serif', 'color': 'rgb(248, 250, 252)'}"
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Designer credit contains all three names",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Removed workspace stats, footer and old sections are absent from the sidebar",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Landing section is Text Analysis",
+      "ok": true,
+      "detail": "Text Analysis"
+    },
+    {
+      "section": "1 - First load, sidebar & designer credit",
+      "name": "Empty state is shown before any analysis",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Example chip loads the negation sentence",
+      "ok": true,
+      "detail": "The keyboard is not comfortable and the trackpad isn't responsive."
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Analyze returns 2 triplets",
+      "ok": true,
+      "detail": "{'Triplets': '2', 'Aspects': '2', 'Dominant sentiment': 'Negative', 'Context fallbacks': '0'}"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Analyze resolves 2 aspects",
+      "ok": true,
+      "detail": "2"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Dominant sentiment is Negative",
+      "ok": true,
+      "detail": "Negative"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'keyboard'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'comfortable'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'trackpad'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'responsive'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'negative'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Triplet card shows 'noun-verb-adjective'",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Both triplets are flagged as negated",
+      "ok": true,
+      "detail": "badges=2"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Text CSV filename and columns",
+      "ok": true,
+      "detail": "sp_absa_text_triplets.csv / ['sentence', 'aspect', 'aspect_surface', 'attribute', 'sentiment', 'score', 'pattern', 'pattern_function', 'negated', 'negation_cue', 'sentiment_stage', 'attribute_score', 'context_score', 'source', 'explanation']"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Text CSV has 2 triplet rows",
+      "ok": true,
+      "detail": "2 rows"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Text CSV contains the keyboard/comfortable/negative evidence",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Text JSON payload matches the run",
+      "ok": true,
+      "detail": "sp_absa_text_triplets.json count=2"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "No-match sentence returns 0 triplets with an honest empty state",
+      "ok": true,
+      "detail": "0"
+    },
+    {
+      "section": "2 - Text Analysis",
+      "name": "Clearing Text Analysis runs restores the empty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template batch processes 14 sentences",
+      "ok": true,
+      "detail": "{'Sentences processed': '14', 'Triplets extracted': '14', 'Sentence coverage': '100%', 'Elapsed': '0.14s'}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template batch extracts 14 triplets",
+      "ok": true,
+      "detail": "14"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template batch sentence coverage is 100%",
+      "ok": true,
+      "detail": "100%"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Batch pattern and sentiment charts rendered",
+      "ok": true,
+      "detail": "4 chart(s): ['Pattern coverage', 'Sentiment mix', '', '']"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Sentiment donut has live SVG segments",
+      "ok": true,
+      "detail": "3 segment(s)"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template CSV download has 14 rows and valid patterns",
+      "ok": true,
+      "detail": "sp_absa_batch_triplets.csv / 14 rows / {'Noun-Verb-Adjective': 13, 'Verb-Adjective-Noun': 1}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template per-sentence CSV has 14 rows",
+      "ok": true,
+      "detail": "sp_absa_batch_per_sentence.csv / 14 rows"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Template JSON payload is consistent",
+      "ok": true,
+      "detail": "sentences=14 triplets=14"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "CSV upload processes 5 non-empty sentences from 6 rows",
+      "ok": true,
+      "detail": "{'Sentences processed': '5', 'Triplets extracted': '9', 'Sentence coverage': '100%', 'Elapsed': '0.05s'}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "CSV upload extracts 9 triplets",
+      "ok": true,
+      "detail": "9"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "CSV read callout names the detected 'text' column",
+      "ok": true,
+      "detail": "File read. Used column “text” from 6 CSV rows; 5 non-empty sentences were passed to the engine."
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "CSV upload downloads match 9 triplets / 5 sentences",
+      "ok": true,
+      "detail": "csv=9 json=9"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "CSV upload file_info records CSV, column and rows_used",
+      "ok": true,
+      "detail": "{'format': 'CSV', 'column': 'text', 'columns': ['id', 'text', 'extra'], 'rows_read': 6, 'rows_used': 5}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "TXT upload processes 3 sentences",
+      "ok": true,
+      "detail": "{'Sentences processed': '3', 'Triplets extracted': '7', 'Sentence coverage': '100%', 'Elapsed': '0.04s'}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "TXT upload extracts 7 triplets",
+      "ok": true,
+      "detail": "7"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "TXT upload JSON records TXT format, 3 sentences and 7 triplets",
+      "ok": true,
+      "detail": "{'file_info': {'format': 'TXT', 'column': None, 'columns': [], 'rows_read': 3, 'rows_used': 3}, 'triplets': 7}"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "TXT upload CSV has 7 rows",
+      "ok": true,
+      "detail": "7 rows"
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "Clearing batch results restores the empty state",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "section": "3 - Batch Analysis",
+      "name": "No browser console or page errors",
+      "ok": true,
+      "detail": "[]"
+    }
+  ]
+}

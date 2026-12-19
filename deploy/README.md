@@ -1,6 +1,10 @@
-# SP-ABSA public deployment (Cloudflare Worker + Serveo SSH tunnel)
+# SP-ABSA public deployment
 
-**Public URL:** <https://tabriz-nlp-absa.parsa-karamali1400.workers.dev>
+> **Legacy setup — not the primary public URL anymore.** The primary deployment is the always-on, free **Streamlit Community Cloud** app at <https://nlp-tabriz-absa.streamlit.app> (GitHub repo `Parsa-karamali/nlp-Tabriz-ABSA`, see the main `README.md` §7). Everything below describes the earlier Cloudflare Worker + Serveo tunnel on this laptop, which only stays online while the laptop, Streamlit process and tunnel keep running.
+
+## Legacy Cloudflare Worker + Serveo SSH tunnel
+
+**Legacy URL:** <https://tabriz-nlp-absa.parsa-karamali1400.workers.dev>
 
 The URL is a free Cloudflare Workers subdomain containing the requested tokens **Tabriz**, **NLP** and **ABSA**. The Cloudflare account has no registered zone/domain, so no custom apex or `.com` hostname exists; adding one would require owning a domain (purchase/billing/account action).
 
